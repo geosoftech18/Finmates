@@ -308,7 +308,7 @@ export default function UaeLanding() {
                   <ArrowRight size={16} />
                 </a>
                 <a
-                  href="https://wa.me/919833943776"
+                  href="https://wa.me/919833943176"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-md text-[13px] sm:text-[15px] font-bold bg-white/90 hover:bg-white transition-colors"

@@ -102,7 +102,7 @@ export default function CTASection() {
                 </div>
                 <div>
                   <p className="text-xs text-slate-400">Call us directly</p>
-                  <p className="text-white font-semibold">+91 9833943776</p>
+                  <p className="text-white font-semibold">+91 9833943176</p>
                 </div>
                 <ArrowRight className="w-4 h-4 text-slate-500 ml-auto group-hover:text-p-2 transition-colors" />
               </a>
@@ -122,7 +122,7 @@ export default function CTASection() {
               </a>
 
               <a
-                href="https://wa.me/919833943776"
+                href="https://wa.me/919833943176"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-4 p-4 glass-card rounded-xl hover:bg-white/8 transition-colors group"

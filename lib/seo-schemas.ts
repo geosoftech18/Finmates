@@ -6,7 +6,7 @@ export const ORG = {
   url: SITE_URL,
   logo: absoluteUrl('/icon.png'),
   email: 'info@finmates.in',
-  telephone: '+91-98339-43776',
+  telephone: '+91-98339-43176',
   sameAs: [
     'https://www.linkedin.com/company/finmates',
     'https://www.facebook.com/finmates',

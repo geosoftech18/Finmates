@@ -3,7 +3,7 @@
 Purpose: Content-only source for the UAE page. Give this file to an AI agent to rewrite copy that fits the existing page. Do not invent new sections. Do not describe UI chrome, layout grids, colors, or component props—content only.
 
 Route: `/global/uae`  
-Keep existing links: `#enquiry`, `/global`, `/contact-us`, `/services/cfo-services`, `/services/F&A-outsourcing`, `/services/direct-tax`, WhatsApp `https://wa.me/919833943776`.
+Keep existing links: `#enquiry`, `/global`, `/contact-us`, `/services/cfo-services`, `/services/F&A-outsourcing`, `/services/direct-tax`, WhatsApp `https://wa.me/919833943176`.
 
 SEO title: Outsourced Accounting & VAT Support in UAE | FinMates Global  
 SEO description: Outsourced bookkeeping, VAT, corporate tax support and virtual CFO for UAE businesses. Dedicated team, monthly MIS. Book a free consultation.

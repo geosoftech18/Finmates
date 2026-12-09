@@ -1,6 +1,6 @@
 "use client"
 
-const WHATSAPP_NUMBER = "919833943776"
+const WHATSAPP_NUMBER = "919833943176"
 const PRESET_MESSAGE = "Hi FinMates, I want to discuss your financial services."
 
 export default function FloatingWhatsAppCTA() {

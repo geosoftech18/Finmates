@@ -24,7 +24,7 @@ const NAP = {
   state: 'Maharashtra',
   pin: '400053',
   country: 'India',
-  phone: '+91 98339 43776',
+  phone: '+91 98339 43176',
   email: 'info@finmates.in',
   website: 'https://www.finmates.in',
 };
