@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowRight, ChevronLeft, ChevronRight, type LucideIcon } from 'lucide-react'
 
 const HERO_GREEN = '#2faf4a'
@@ -56,6 +56,14 @@ function MobileCarousel({ services }: { services: GlobalServiceItem[] }) {
   const [current, setCurrent] = useState(0)
   const goPrev = () => setCurrent((i) => (i === 0 ? services.length - 1 : i - 1))
   const goNext = () => setCurrent((i) => (i === services.length - 1 ? 0 : i + 1))
+
+  useEffect(() => {
+    if (services.length <= 1) return
+    const id = window.setInterval(() => {
+      setCurrent((i) => (i === services.length - 1 ? 0 : i + 1))
+    }, 3500)
+    return () => window.clearInterval(id)
+  }, [services.length])
 
   return (
     <div className="md:hidden">

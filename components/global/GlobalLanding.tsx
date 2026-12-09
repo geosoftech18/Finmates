@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import {
   ArrowRight,
   Users,
@@ -24,7 +25,6 @@ import {
   Laptop,
   CirclePlay,
   BarChart3,
-  ChevronRight,
   BookUser,
   Shield,
   RefreshCw,
@@ -45,6 +45,7 @@ import GlobalEnquiryForm from '@/components/global/GlobalEnquiryForm'
 import GlobalServicesSection from '@/components/global/GlobalServicesSection'
 import TeamRolesCarousel from '@/components/global/TeamRolesCarousel'
 import ProcessSteps from '@/components/global/ProcessSteps'
+import IndustriesFeaturedSection from '@/components/global/IndustriesFeaturedSection'
 import { globalFaqs } from '@/lib/global-faqs'
 
 const HERO_GREEN = '#2faf4a'
@@ -273,6 +274,141 @@ const markets = [
     image: '/global/market-australia.jpg',
   },
 ]
+
+type MarketItem = (typeof markets)[number]
+
+function MarketCard({ market }: { market: MarketItem }) {
+  const Icon = market.icon
+  const isLive = market.status === 'Live'
+  const card = (
+    <div
+      className="group relative overflow-hidden rounded-xl h-[160px] sm:h-[180px] shadow-md"
+      style={{
+        boxShadow: isLive
+          ? '0 10px 28px rgba(47,175,74,0.22)'
+          : '0 10px 24px rgba(15,40,70,0.12)',
+      }}
+    >
+      <img
+        src={market.image}
+        alt={market.name}
+        className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+      />
+      <div
+        className="absolute inset-0"
+        style={{
+          background: isLive
+            ? 'linear-gradient(to top, rgba(0,26,51,0.92) 0%, rgba(0,26,51,0.45) 45%, rgba(47,175,74,0.15) 100%)'
+            : 'linear-gradient(to top, rgba(0,26,51,0.9) 0%, rgba(0,26,51,0.4) 50%, transparent 100%)',
+        }}
+      />
+
+      <div className="absolute top-2.5 right-2.5 z-10">
+        <span
+          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide backdrop-blur-sm ${
+            isLive ? 'text-[#0b3d1f]' : 'text-white'
+          }`}
+          style={{
+            backgroundColor: isLive ? HERO_GREEN : 'rgba(0,0,0,0.45)',
+            boxShadow: isLive ? '0 0 14px rgba(47,175,74,0.4)' : undefined,
+          }}
+        >
+          {isLive && (
+            <span className="relative flex h-1.5 w-1.5">
+              <span
+                className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
+                style={{ backgroundColor: '#0b3d1f' }}
+              />
+              <span
+                className="relative inline-flex rounded-full h-1.5 w-1.5"
+                style={{ backgroundColor: '#0b3d1f' }}
+              />
+            </span>
+          )}
+          {market.status}
+        </span>
+      </div>
+
+      <div className="absolute inset-x-0 bottom-0 p-3 text-white z-10">
+        <Icon className="w-4 h-4 mb-1.5 text-white/90" strokeWidth={1.75} />
+        <h3 className="text-sm font-bold leading-snug">{market.name}</h3>
+        {isLive && (
+          <p className="mt-1 text-[11px] text-white/75 group-hover:text-white transition-colors">
+            Explore services →
+          </p>
+        )}
+      </div>
+    </div>
+  )
+
+  if (isLive && 'href' in market && market.href) {
+    return (
+      <a href={market.href} className="block">
+        {card}
+      </a>
+    )
+  }
+
+  return <div>{card}</div>
+}
+
+function MarketsMobileCarousel() {
+  const pages: MarketItem[][] = []
+  for (let i = 0; i < markets.length; i += 2) {
+    pages.push(markets.slice(i, i + 2))
+  }
+
+  const [page, setPage] = useState(0)
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setPage((prev) => (prev + 1) % pages.length)
+    }, 3500)
+    return () => window.clearInterval(id)
+  }, [pages.length])
+
+  return (
+    <div className="sm:hidden">
+      <div className="overflow-hidden" aria-roledescription="carousel">
+        <div
+          className="flex transition-transform duration-500 ease-out"
+          style={{ transform: `translateX(-${page * 100}%)` }}
+        >
+          {pages.map((pair, pageIndex) => (
+            <div
+              key={pageIndex}
+              className="w-full flex-[0_0_100%] max-w-full box-border grid grid-cols-2 gap-2.5"
+              aria-roledescription="slide"
+              aria-hidden={pageIndex !== page}
+            >
+              {pair.map((market) => (
+                <MarketCard key={market.name} market={market} />
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="flex justify-center items-center gap-1.5 mt-4">
+        {pages.map((_, i) => (
+          <button
+            key={i}
+            type="button"
+            onClick={() => setPage(i)}
+            aria-label={`Go to markets page ${i + 1}`}
+            aria-current={page === i ? 'true' : undefined}
+            className="rounded-full transition-all duration-300 shrink-0"
+            style={{
+              width: page === i ? '18px' : '6px',
+              height: '6px',
+              backgroundColor: page === i ? HERO_GREEN : '#cbd5e1',
+            }}
+          />
+        ))}
+      </div>
+    </div>
+  )
+}
 
 const confidentiality = [
   {
@@ -892,86 +1028,10 @@ export default function GlobalLanding() {
       {/* Industries */}
       <section className="relative overflow-hidden py-12 lg:py-14 bg-white">
         <div className="relative max-w-[90rem] mx-auto px-6 md:px-10">
-          <div className="flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-6">
-            {/* Left — text */}
-            <div className="lg:w-[32%] lg:max-w-[340px] lg:shrink-0">
-              <p
-                className="text-[11px] sm:text-xs font-bold tracking-[0.16em] uppercase mb-2"
-                style={{ color: HERO_GREEN }}
-              >
-                Industries We Support
-              </p>
-              <h2
-                className="text-2xl sm:text-[1.85rem] lg:text-[2rem] font-extrabold tracking-tight mb-3 leading-[1.15]"
-                style={{ color: HERO_NAVY }}
-              >
-                Finance Expertise Across Industries
-              </h2>
-              <p className="text-sm leading-relaxed mb-5" style={{ color: '#556274' }}>
-                Each engagement is shaped around the finance headaches that actually show up in your
-                sector.
-              </p>
-              <a
-                href="#all-industries"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-sm font-semibold bg-white hover:bg-slate-50 transition-colors"
-                style={{ color: HERO_GREEN, border: `1.5px solid ${HERO_GREEN}` }}
-              >
-                View All Industries
-                <ArrowRight size={14} />
-              </a>
-            </div>
-
-            {/* Right — image cards same row */}
-            <div className="lg:flex-1 min-w-0">
-              <div className="flex items-stretch gap-2 sm:gap-2.5">
-                {featuredIndustries.map((item) => {
-                  const Icon = item.icon
-                  return (
-                    <div key={item.name} className="relative flex-1 min-w-0">
-                      <div
-                        className="relative overflow-hidden h-full"
-                        style={{
-                          transform: 'skewX(-10deg)',
-                          boxShadow: '0 12px 28px rgba(15,40,70,0.14)',
-                        }}
-                      >
-                        <div className="relative h-[200px] sm:h-[230px] lg:h-[250px]">
-                          <img
-                            src={item.image}
-                            alt={item.name}
-                            className="absolute inset-0 w-full h-full object-cover"
-                            style={{
-                              transform: 'skewX(10deg) scale(1.18)',
-                              transformOrigin: 'center',
-                            }}
-                          />
-                          <div
-                            className="absolute inset-0"
-                            style={{
-                              background:
-                                'linear-gradient(to top, rgba(0,26,51,0.94) 0%, rgba(0,26,51,0.55) 38%, transparent 68%)',
-                            }}
-                          />
-                          <div
-                            className="absolute inset-x-0 bottom-0 px-2 sm:px-2.5 pb-3 pt-10 text-white"
-                            style={{ transform: 'skewX(10deg)' }}
-                          >
-                            <Icon className="w-4 h-4 mb-1.5 text-white" strokeWidth={1.75} />
-                            <h3 className="text-[10px] sm:text-[11px] lg:text-xs font-bold leading-snug mb-1">
-                              {item.name}
-                            </h3>
-                            <p className="text-[9px] sm:text-[10px] leading-snug text-white/80 line-clamp-2">
-                              {item.line}
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
-          </div>
+          <IndustriesFeaturedSection
+            heading="Finance Expertise Across Industries"
+            items={featuredIndustries}
+          />
 
           <div id="all-industries" className="sr-only">
             {industries.map((item) => (
@@ -983,118 +1043,7 @@ export default function GlobalLanding() {
         </div>
       </section>
 
-      {/* Markets — separate section */}
-      <section className="relative overflow-hidden py-12 lg:py-14 bg-white">
-        <div className="relative max-w-[90rem] mx-auto px-6 md:px-10">
-          <div className="flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-6">
-            {/* Left — text */}
-            <div className="lg:w-[30%] lg:max-w-[320px] lg:shrink-0">
-              <p
-                className="text-[11px] sm:text-xs font-bold tracking-[0.16em] uppercase mb-2"
-                style={{ color: HERO_GREEN }}
-              >
-                Markets We Serve
-              </p>
-              <h2
-                className="text-2xl sm:text-[1.85rem] lg:text-[2rem] font-extrabold tracking-tight mb-3 leading-[1.15]"
-                style={{ color: HERO_NAVY }}
-              >
-                A Global Delivery Model.
-              </h2>
-              <p className="text-sm leading-relaxed mb-5" style={{ color: '#556274' }}>
-                United Arab Emirates is live — accounting, VAT and corporate tax support for mainland
-                and free-zone companies. More markets are on the way.
-              </p>
-              <a
-                href="/global/uae"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-sm font-semibold bg-white hover:bg-slate-50 transition-colors"
-                style={{ color: HERO_GREEN, border: `1.5px solid ${HERO_GREEN}` }}
-              >
-                Explore UAE
-                <ArrowRight size={14} />
-              </a>
-            </div>
-
-            {/* Right — country image cards */}
-            <div className="lg:flex-1 min-w-0">
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
-                {markets.map((market) => {
-                  const Icon = market.icon
-                  const isLive = market.status === 'Live'
-                  const card = (
-                    <div
-                      className="group relative overflow-hidden rounded-xl h-[160px] sm:h-[180px] shadow-md"
-                      style={{
-                        boxShadow: isLive
-                          ? '0 10px 28px rgba(47,175,74,0.22)'
-                          : '0 10px 24px rgba(15,40,70,0.12)',
-                      }}
-                    >
-                      <img
-                        src={market.image}
-                        alt={market.name}
-                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                      <div
-                        className="absolute inset-0"
-                        style={{
-                          background: isLive
-                            ? 'linear-gradient(to top, rgba(0,26,51,0.92) 0%, rgba(0,26,51,0.45) 45%, rgba(47,175,74,0.15) 100%)'
-                            : 'linear-gradient(to top, rgba(0,26,51,0.9) 0%, rgba(0,26,51,0.4) 50%, transparent 100%)',
-                        }}
-                      />
-
-                      <div className="absolute top-2.5 right-2.5 z-10">
-                        <span
-                          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide backdrop-blur-sm ${
-                            isLive ? 'text-[#0b3d1f]' : 'text-white'
-                          }`}
-                          style={{
-                            backgroundColor: isLive ? HERO_GREEN : 'rgba(0,0,0,0.45)',
-                            boxShadow: isLive ? '0 0 14px rgba(47,175,74,0.4)' : undefined,
-                          }}
-                        >
-                          {isLive && (
-                            <span className="relative flex h-1.5 w-1.5">
-                              <span
-                                className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
-                                style={{ backgroundColor: '#0b3d1f' }}
-                              />
-                              <span
-                                className="relative inline-flex rounded-full h-1.5 w-1.5"
-                                style={{ backgroundColor: '#0b3d1f' }}
-                              />
-                            </span>
-                          )}
-                          {market.status}
-                        </span>
-                      </div>
-
-                      <div className="absolute inset-x-0 bottom-0 p-3 text-white z-10">
-                        <Icon className="w-4 h-4 mb-1.5 text-white/90" strokeWidth={1.75} />
-                        <h3 className="text-sm font-bold leading-snug">{market.name}</h3>
-                        {isLive && (
-                          <p className="mt-1 text-[11px] text-white/75 group-hover:text-white transition-colors">
-                            Explore services →
-                          </p>
-                        )}
-                      </div>
-                    </div>
-                  )
-
-                  return isLive && 'href' in market && market.href ? (
-                    <a key={market.name} href={market.href} className="block">
-                      {card}
-                    </a>
-                  ) : (
-                    <div key={market.name}>{card}</div>
-                  )
-                })}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+     
 
       {/* Confidentiality — navy-only gradient + connectivity map */}
       <section
@@ -1235,6 +1184,52 @@ export default function GlobalLanding() {
                 </div>
               )
             })}
+          </div>
+        </div>
+      </section>
+
+       {/* Markets — separate section */}
+       <section className="relative overflow-hidden py-12 lg:py-14 bg-white">
+        <div className="relative max-w-[90rem] mx-auto px-6 md:px-10">
+          <div className="flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-6">
+            {/* Left — text */}
+            <div className="lg:w-[30%] lg:max-w-[320px] lg:shrink-0">
+              <p
+                className="text-[11px] sm:text-xs font-bold tracking-[0.16em] uppercase mb-2"
+                style={{ color: HERO_GREEN }}
+              >
+                Markets We Serve
+              </p>
+              <h2
+                className="text-2xl sm:text-[1.85rem] lg:text-[2rem] font-extrabold tracking-tight mb-3 leading-[1.15]"
+                style={{ color: HERO_NAVY }}
+              >
+                A Global Delivery Model.
+              </h2>
+              <p className="text-sm leading-relaxed mb-5" style={{ color: '#556274' }}>
+                United Arab Emirates is live — accounting, VAT and corporate tax support for mainland
+                and free-zone companies. More markets are on the way.
+              </p>
+              <a
+                href="/global/uae"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-sm font-semibold bg-white hover:bg-slate-50 transition-colors"
+                style={{ color: HERO_GREEN, border: `1.5px solid ${HERO_GREEN}` }}
+              >
+                Explore UAE
+                <ArrowRight size={14} />
+              </a>
+            </div>
+
+            {/* Right — country image cards */}
+            <div className="lg:flex-1 min-w-0">
+              <MarketsMobileCarousel />
+
+              <div className="hidden sm:grid sm:grid-cols-3 gap-2.5 sm:gap-3">
+                {markets.map((market) => (
+                  <MarketCard key={market.name} market={market} />
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>

@@ -30,6 +30,7 @@ import PageBreadcrumbs from '@/components/seo/PageBreadcrumbs'
 import GlobalFaq from '@/components/global/GlobalFaq'
 import GlobalEnquiryForm from '@/components/global/GlobalEnquiryForm'
 import GlobalServicesSection from '@/components/global/GlobalServicesSection'
+import IndustriesFeaturedSection from '@/components/global/IndustriesFeaturedSection'
 import { uaeFaqs } from '@/lib/global-faqs'
 
 const HERO_GREEN = '#2faf4a'
@@ -542,39 +543,54 @@ export default function UaeLanding() {
             </p>
           </div>
 
-          {/* Right — 2×2 square boxes, cross / checkerboard colors */}
+          {/* Right — 2×2 boxes: alternate on mobile, checkerboard on sm+ */}
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             {structures.map((item, i) => {
-              // Cross / checkerboard: navy · green / green · navy
-              const crossNavy = i === 0 || i === 3
+              const mobileNavy = i % 2 === 0
+              const desktopNavy = i === 0 || i === 3
+              const navyGradient = {
+                background: `linear-gradient(145deg, ${HERO_NAVY} 0%, #0a3558 100%)`,
+                boxShadow: '0 14px 32px rgba(11,31,58,0.18)',
+              }
+              const greenGradient = {
+                background: `linear-gradient(145deg, ${HERO_GREEN} 0%, #249a3d 100%)`,
+                boxShadow: '0 14px 32px rgba(47,175,74,0.22)',
+              }
+
               return (
                 <div
                   key={item.title}
-                  className="aspect-square sm:aspect-auto sm:min-h-[200px] rounded-2xl p-6 sm:p-7 flex flex-col justify-center transition-transform duration-300 hover:-translate-y-1"
-                  style={
-                    crossNavy
-                      ? {
-                          background: `linear-gradient(145deg, ${HERO_NAVY} 0%, #0a3558 100%)`,
-                          boxShadow: '0 14px 32px rgba(11,31,58,0.18)',
-                        }
-                      : {
-                          background: `linear-gradient(145deg, ${HERO_GREEN} 0%, #249a3d 100%)`,
-                          boxShadow: '0 14px 32px rgba(47,175,74,0.22)',
-                        }
-                  }
+                  className="relative rounded-2xl p-4 sm:p-7 min-h-0 sm:min-h-[200px] flex flex-col transition-transform duration-300 hover:-translate-y-1 overflow-hidden"
                 >
-                  <h3 className="text-base sm:text-lg font-extrabold text-white mb-2.5 leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-white/80 leading-relaxed mb-6">{item.body}</p>
+                  {/* Mobile color (alternate so neighbors never match) */}
                   <div
-                    className="w-full h-[1px]"
-                    style={{
-                      backgroundImage:
-                        'repeating-linear-gradient(90deg, rgba(255,255,255,0.55) 0 14px, transparent 14px 24px)',
-                    }}
+                    className="absolute inset-0 sm:hidden rounded-2xl"
+                    style={mobileNavy ? navyGradient : greenGradient}
                     aria-hidden
                   />
+                  {/* Desktop color (checkerboard) */}
+                  <div
+                    className="absolute inset-0 hidden sm:block rounded-2xl"
+                    style={desktopNavy ? navyGradient : greenGradient}
+                    aria-hidden
+                  />
+
+                  <div className="relative z-10 flex flex-col flex-1 sm:justify-center">
+                    <h3 className="text-[15px] sm:text-lg font-extrabold text-white mb-1.5 sm:mb-2.5 leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-[13px] sm:text-sm text-white/80 leading-relaxed mb-4 sm:mb-6">
+                      {item.body}
+                    </p>
+                    <div
+                      className="w-full h-[1px]"
+                      style={{
+                        backgroundImage:
+                          'repeating-linear-gradient(90deg, rgba(255,255,255,0.55) 0 14px, transparent 14px 24px)',
+                      }}
+                      aria-hidden
+                    />
+                  </div>
                 </div>
               )
             })}
@@ -804,84 +820,10 @@ export default function UaeLanding() {
       {/* Industries — same UI as Global */}
       <section className="relative overflow-hidden py-12 lg:py-14 bg-white">
         <div className="relative max-w-[90rem] mx-auto px-6 md:px-10">
-          <div className="flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-6">
-            <div className="lg:w-[32%] lg:max-w-[340px] lg:shrink-0">
-              <p
-                className="text-[11px] sm:text-xs font-bold tracking-[0.16em] uppercase mb-2"
-                style={{ color: HERO_GREEN }}
-              >
-                Industries We Support
-              </p>
-              <h2
-                className="text-2xl sm:text-[1.85rem] lg:text-[2rem] font-extrabold tracking-tight mb-3 leading-[1.15]"
-                style={{ color: HERO_NAVY }}
-              >
-                Industries we support in the UAE
-              </h2>
-              <p className="text-sm leading-relaxed mb-5" style={{ color: '#556274' }}>
-                Each engagement is shaped around the finance headaches that actually show up in your
-                sector.
-              </p>
-              <a
-                href="#all-industries"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-sm font-semibold bg-white hover:bg-slate-50 transition-colors"
-                style={{ color: HERO_GREEN, border: `1.5px solid ${HERO_GREEN}` }}
-              >
-                View All Industries
-                <ArrowRight size={14} />
-              </a>
-            </div>
-
-            <div className="lg:flex-1 min-w-0">
-              <div className="flex items-stretch gap-2 sm:gap-2.5">
-                {featuredIndustries.map((item) => {
-                  const Icon = item.icon
-                  return (
-                    <div key={item.name} className="relative flex-1 min-w-0">
-                      <div
-                        className="relative overflow-hidden h-full"
-                        style={{
-                          transform: 'skewX(-10deg)',
-                          boxShadow: '0 12px 28px rgba(15,40,70,0.14)',
-                        }}
-                      >
-                        <div className="relative h-[200px] sm:h-[230px] lg:h-[250px]">
-                          <img
-                            src={item.image}
-                            alt={item.name}
-                            className="absolute inset-0 w-full h-full object-cover"
-                            style={{
-                              transform: 'skewX(10deg) scale(1.18)',
-                              transformOrigin: 'center',
-                            }}
-                          />
-                          <div
-                            className="absolute inset-0"
-                            style={{
-                              background:
-                                'linear-gradient(to top, rgba(0,26,51,0.94) 0%, rgba(0,26,51,0.55) 38%, transparent 68%)',
-                            }}
-                          />
-                          <div
-                            className="absolute inset-x-0 bottom-0 px-2 sm:px-2.5 pb-3 pt-10 text-white"
-                            style={{ transform: 'skewX(10deg)' }}
-                          >
-                            <Icon className="w-4 h-4 mb-1.5 text-white" strokeWidth={1.75} />
-                            <h3 className="text-[10px] sm:text-[11px] lg:text-xs font-bold leading-snug mb-1">
-                              {item.name}
-                            </h3>
-                            <p className="text-[9px] sm:text-[10px] leading-snug text-white/80 line-clamp-2">
-                              {item.line}
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
-          </div>
+          <IndustriesFeaturedSection
+            heading="Industries we support in the UAE"
+            items={featuredIndustries}
+          />
 
           <div id="all-industries" className="sr-only">
             {industries.map((item) => (
@@ -981,7 +923,7 @@ export default function UaeLanding() {
             </div>
 
             <img
-              src="/global/enquiry-desk.jpg"
+              src="/global/cta-vector.png"
               alt=""
               className="mt-10 w-full max-w-xl lg:max-w-2xl object-contain select-none drop-shadow-[0_20px_40px_rgba(0,0,0,0.35)]"
               aria-hidden
