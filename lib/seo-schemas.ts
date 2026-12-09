@@ -100,11 +100,15 @@ export function buildServiceJsonLd(service: ServiceSchemaInput) {
       ? { '@type': 'City', name: 'Mumbai' }
       : lower.includes('indore')
         ? { '@type': 'City', name: 'Indore' }
-        : lower === 'india'
-          ? { '@type': 'Country', name: 'India' }
-          : rawArea.includes(',')
-            ? { '@type': 'City', name: rawArea.split(',')[0].trim() }
-            : { '@type': 'Country', name: rawArea }
+        : lower.includes('dubai')
+          ? { '@type': 'City', name: 'Dubai' }
+          : lower.includes('uae') || lower.includes('united arab emirates')
+            ? { '@type': 'Country', name: 'United Arab Emirates' }
+            : lower === 'india'
+              ? { '@type': 'Country', name: 'India' }
+              : rawArea.includes(',')
+                ? { '@type': 'City', name: rawArea.split(',')[0].trim() }
+                : { '@type': 'Country', name: rawArea }
 
   return {
     '@context': 'https://schema.org',

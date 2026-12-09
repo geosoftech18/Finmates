@@ -1,0 +1,379 @@
+﻿<!DOCTYPE html>
+<html><head><meta charset="utf-8"/>
+<title>FinMates Global — Page Content Draft</title>
+<style>
+  body { font-family: Segoe UI, Arial, sans-serif; font-size: 11pt; line-height: 1.45; color: #0b1f3a; max-width: 900px; margin: 0 auto; padding: 24px; }
+  h1 { font-size: 22pt; margin: 0 0 12px; color: #002244; }
+  h2 { font-size: 14pt; margin: 28px 0 10px; color: #002244; border-bottom: 2px solid #2faf4a; padding-bottom: 4px; page-break-after: avoid; }
+  h3 { font-size: 12pt; margin: 16px 0 8px; color: #0b1f3a; }
+  p, li { margin: 4px 0 8px; }
+  code { background: #f3f8fc; padding: 1px 4px; border-radius: 3px; font-size: 10pt; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 10pt; page-break-inside: avoid; }
+  td { border: 1px solid #d7dee8; padding: 6px 8px; vertical-align: top; }
+  tr:first-child td { background: #002244; color: #fff; font-weight: 600; }
+  hr { border: none; border-top: 1px solid #e5e9ef; margin: 20px 0; }
+  @page { margin: 16mm; }
+</style>
+</head><body>
+<h1>FinMates Global â€” `/global` Page Content Draft</h1>
+
+<p><strong>Purpose:** Self-contained content source for `/global`. Give this file to an AI agent to rewrite or recreate **copy only** that fits the **existing UI structure</strong> . Do not invent new sections, remove sections, or change layout patterns unless explicitly asked.</p>
+
+<p><strong>Route:</strong> `/global`  </p>
+<p><strong>Primary component:</strong> `components/global/GlobalLanding.tsx`  </p>
+<p><strong>FAQ data:</strong> `lib/global-faqs.ts` â†’ `globalFaqs`  </p>
+<p><strong>Form:</strong> `components/global/GlobalEnquiryForm.tsx` (`market="global"`)</p>
+
+<p><strong>Brand tokens (do not change):</strong> </p>
+<li>Green accent: `#2faf4a`</li>
+<li>Navy: `#0b1f3a` / `#002244`</li>
+
+<p><strong>SEO (from `app/global/page.tsx`):</strong> </p>
+<li>Title: `Offshore Accounting &amp; Finance Outsourcing | FinMates Global`</li>
+<li>Description: `Dedicated finance teams in India for global businesses. Bookkeeping, AP/AR, reporting, compliance support and virtual CFO. Book a free call.`</li>
+
+<hr/>
+
+<h2>Page rules for content agents</h2>
+
+<li>Keep the **same section order** and **same field shapes** listed below.</li>
+<li>Preserve links that already exist in the UI (`#enquiry`, `/services/cfo-services`, `/services/F&amp;A-outsourcing`, `/services/direct-tax`, `/global/uae`, `/contact-us`).</li>
+<li>Do **not** invent unconfirmed claims. Avoid bracketed `[confirm]` style placeholders in published copy.</li>
+<li>Keep tone: professional, clear, CA-led, international outsourcing to India.</li>
+<li>Match approximate length of each field so typography and cards still fit.</li>
+
+<hr/>
+
+<h2>1. Hero</h2>
+
+<p><strong>UI pattern:</strong> Light hero. Left copy + CTAs + trust strip. Right: professional image + floating ops card. Cityscape background.</p>
+
+<table><tr><td>Field</td><td>Current content</td></tr>
+<tr><td>Breadcrumb</td><td>Home â†’ Global</td></tr>
+<tr><td>Eyebrow</td><td>Finance &amp; Accounting Outsourcing</td></tr>
+<tr><td>H1</td><td>Your Global Finance Team **in India.** *(â€œin India.â€ is green)*</td></tr>
+<tr><td>Subcopy</td><td>Accurate books, on-time reporting and CFO-level insight for growing businesses around the world.</td></tr>
+<tr><td>Primary CTA</td><td>Book a Free Consultation â†’ `#enquiry`</td></tr>
+<tr><td>Secondary CTA</td><td>Get a Custom Proposal â†’ `#enquiry`</td></tr>
+
+</table><h3>Trust strip (4 items â€” bold + rest)</h3>
+
+<table><tr><td>Bold</td><td>Rest</td></tr>
+<tr><td>16+</td><td>Years of Finance Experience</td></tr>
+<tr><td>CA-led</td><td>Team</td></tr>
+<tr><td>Dedicated</td><td>Team Model</td></tr>
+<tr><td>Confidential</td><td>by Design</td></tr>
+
+</table><h3>Floating ops card</h3>
+
+<table><tr><td>Field</td><td>Content</td></tr>
+<tr><td>Card title</td><td>Finance Operations</td></tr>
+<tr><td>Items (4)</td><td>Bookkeeping Â· Reporting &amp; MIS Â· Tax &amp; Compliance Â· Virtual CFO</td></tr>
+
+</table><h3>Assets (do not rename unless updating UI)</h3>
+
+<li>`/global/hero-cityscape.png`</li>
+<li>`/global/hero-professional.png`</li>
+
+<hr/>
+
+<h2>2. Why India</h2>
+
+<p><strong>UI pattern:</strong> Left chevron-framed image. Right: eyebrow + H2 + 2 paragraphs + 4 icon points with vertical dividers.</p>
+
+<table><tr><td>Field</td><td>Current content</td></tr>
+<tr><td>Eyebrow</td><td>Why Global Businesses Choose India</td></tr>
+<tr><td>H2</td><td>A Smarter, More Flexible Way to Run Finance.</td></tr>
+<tr><td>Paragraph 1</td><td>Hiring, training and retaining a finance team in a high-cost market is slow and expensive, and a single resignation can stall your month-end. Outsourcing to a qualified team in India gives you the same discipline at a fraction of the in-house overhead, with people who work only on your books.</td></tr>
+<tr><td>Paragraph 2</td><td>FinMates Global is the international finance and accounting outsourcing arm of FinMates, the Mumbai-based finance firm trusted by Indian businesses for more than 16 years. We bring that same CA-led rigour to companies in the UAE and beyond.</td></tr>
+
+</table><h3>Why points (4 â€” keep short line breaks)</h3>
+
+<li>Lower cost, / higher capability  </li>
+<li>A team / that stays  </li>
+<li>Scale up / or down easily  </li>
+<li>Extended / working hours / with global overlap  </li>
+
+<h3>Asset</h3>
+
+<li>`/global/why-india-section.png`</li>
+
+<hr/>
+
+<h2>3. Services (`#services`)</h2>
+
+<p><strong>UI pattern:</strong> Eyebrow + H2 + intro with links. Grid of 9 centered icon cards (desktop). Mobile carousel. Footer note about systems.</p>
+
+<table><tr><td>Field</td><td>Current content</td></tr>
+<tr><td>Eyebrow</td><td>What We Deliver</td></tr>
+<tr><td>H2</td><td>International finance outsourcing services</td></tr>
+<tr><td>Intro</td><td>From day-to-day books to [Virtual CFO](/services/cfo-services) leadership â€” plus [F&amp;A outsourcing](/services/F&amp;A-outsourcing) and [tax support](/services/direct-tax) through the wider FinMates team.</td></tr>
+<tr><td>Footer note</td><td>Systems we work on: the accounting software you already use. If you have none, we will help you choose and set one up.</td></tr>
+
+</table><h3>Services (exactly 9)</h3>
+
+<table><tr><td>Title</td><td>Body</td><td>Optional href</td></tr>
+<tr><td>Bookkeeping &amp; Accounting</td><td>Daily transaction posting, bank and card reconciliations, ledger reviews and clean books you can rely on, on your accounting software.</td><td>â€”</td></tr>
+<tr><td>Accounts Payable</td><td>Invoice capture, three-way matching, approval workflows, vendor reconciliations and scheduled payment runs.</td><td>â€”</td></tr>
+<tr><td>Accounts Receivable &amp; Collections</td><td>Invoicing, ageing reports, structured follow-ups and cash application to bring your working capital back faster.</td><td>â€”</td></tr>
+<tr><td>Month-End Close &amp; Management Reporting</td><td>Reliable closes, P&amp;L, balance sheet, cash-flow statements and MIS dashboards delivered on a fixed calendar.</td><td>â€”</td></tr>
+<tr><td>Payroll Processing Support</td><td>Payroll inputs, calculations, payslips and journal entries prepared for your review and approval.</td><td>â€”</td></tr>
+<tr><td>Budgeting, FP&amp;A &amp; Cash-Flow Forecasting</td><td>Budgets, rolling forecasts and variance analysis that turn the numbers into decisions.</td><td>â€”</td></tr>
+<tr><td>Tax &amp; Compliance Support</td><td>Indirect tax workings (VAT, sales tax or GST), schedules and filing-ready data, coordinated with your licensed local tax advisor where local law requires.</td><td>â€”</td></tr>
+<tr><td>Financial Statements &amp; Audit Support</td><td>Trial balances, schedules and statements prepared to your reporting framework, with documentation ready for your auditors.</td><td>â€”</td></tr>
+<tr><td>Virtual CFO &amp; Finance Leadership</td><td>Experienced CFO guidance on cash, profitability, fundraising and growth, without a full-time CFO salary.</td><td>`/services/cfo-services`</td></tr>
+
+</table><hr/>
+
+<h2>4. Dedicated team</h2>
+
+<p><strong>UI pattern:</strong> Dark navy band. Left copy. Right: 4 skewed portrait cards (desktop). Mobile carousel with arrows/dots.</p>
+
+<table><tr><td>Field</td><td>Current content</td></tr>
+<tr><td>Eyebrow</td><td>Your Dedicated Team</td></tr>
+<tr><td>H2</td><td>People. Process. / CFO-Level Oversight.</td></tr>
+<tr><td>Body</td><td>A named team that works on your books every day, with quality review by a Chartered Accountant.</td></tr>
+
+</table><h3>Roles (exactly 4)</h3>
+
+<table><tr><td>Title</td><td>Body</td><td>Image</td><td>Optional href</td></tr>
+<tr><td>Accountant / Senior Accountant</td><td>Day-to-day bookkeeping, AP, AR and reconciliations.</td><td>`/global/team-accountant.jpg`</td><td>â€”</td></tr>
+<tr><td>Finance Manager / Controller</td><td>Month-end close, reporting, process control and your main point of contact.</td><td>`/global/team-manager.jpg`</td><td>â€”</td></tr>
+<tr><td>CA Reviewer</td><td>Independent quality review before numbers reach you.</td><td>`/global/team-ca-reviewer.jpg`</td><td>â€”</td></tr>
+<tr><td>Virtual CFO</td><td>Strategy, forecasting, fundraising readiness and board-level reporting.</td><td>`/global/team-cfo.jpg`</td><td>`/services/cfo-services`</td></tr>
+
+</table><hr/>
+
+<h2>5. Engagement models</h2>
+
+<p><strong>UI pattern:</strong> Left eyebrow + H2 + short body + CTA. Right: 4 model columns with dividers.</p>
+
+<table><tr><td>Field</td><td>Current content</td></tr>
+<tr><td>Eyebrow</td><td>Engagement Models</td></tr>
+<tr><td>H2</td><td>A model that fits / your business.</td></tr>
+<tr><td>Body</td><td>Flexible engagement options, from a dedicated team to project-based support.</td></tr>
+<tr><td>CTA</td><td>Compare Models â†’ `#enquiry`</td></tr>
+
+</table><h3>Models (exactly 4)</h3>
+
+<table><tr><td>Name</td><td>Best for</td><td>How</td></tr>
+<tr><td>Dedicated team</td><td>Companies needing full finance function coverage</td><td>Named full-time team working only on your business</td></tr>
+<tr><td>Shared team</td><td>Small and growing businesses</td><td>Fixed scope delivered by a pooled team, priced on volume</td></tr>
+<tr><td>Project-based</td><td>Clean-ups, audits, migrations, due diligence</td><td>Defined deliverables and timeline</td></tr>
+<tr><td>Hybrid</td><td>Businesses with an existing in-house team</td><td>We handle transactions and reporting; you keep control of strategy</td></tr>
+
+</table><hr/>
+
+<h2>6. Process / How we start</h2>
+
+<p><strong>UI pattern:</strong> Centered eyebrow + H2. 5 steps in a horizontal flow with icons (desktop).</p>
+
+<table><tr><td>Field</td><td>Current content</td></tr>
+<tr><td>Eyebrow</td><td>How We Get You Started</td></tr>
+<tr><td>H2</td><td>From First Call to a Running Finance Team</td></tr>
+
+</table><h3>Steps (exactly 5, in order)</h3>
+
+<table><tr><td>Title</td><td>Body</td></tr>
+<tr><td>Discovery call</td><td>We learn your structure, systems, volumes and pain points. No obligation.</td></tr>
+<tr><td>Process and systems review</td><td>We map current workflows, access and risks, and agree the scope and service levels.</td></tr>
+<tr><td>Transition plan</td><td>Documentation, access setup, data hand-over and a pilot period. Typical onboarding: 2 to 4 weeks.</td></tr>
+<tr><td>Go-live</td><td>Your dedicated team takes over day-to-day work on an agreed calendar.</td></tr>
+<tr><td>Monthly review</td><td>A standing review call covers results, issues and improvements.</td></tr>
+
+</table><hr/>
+
+<h2>7. Industries</h2>
+
+<p><strong>UI pattern:</strong> Left copy + CTA. Right: 4 skewed image cards. Full industry list is SEO/hidden (`#all-industries`).</p>
+
+<table><tr><td>Field</td><td>Current content</td></tr>
+<tr><td>Eyebrow</td><td>Industries We Support</td></tr>
+<tr><td>H2</td><td>Finance Expertise Across Industries</td></tr>
+<tr><td>Body</td><td>Each engagement is shaped around the finance headaches that actually show up in your sector.</td></tr>
+<tr><td>CTA</td><td>View All Industries â†’ `#all-industries`</td></tr>
+
+</table><h3>Featured cards (exactly 4 â€” shown in UI)</h3>
+
+<table><tr><td>Name</td><td>Line</td><td>Image</td></tr>
+<tr><td>Real estate &amp; construction</td><td>Project-wise accounting and escrow tracking.</td><td>`/global/industry-real-estate.jpg`</td></tr>
+<tr><td>Trading &amp; distribution</td><td>Inventory costing and supplier reconciliations.</td><td>`/global/industry-trading.jpg`</td></tr>
+<tr><td>E-commerce &amp; retail</td><td>Channel margins, returns and cash timing.</td><td>`/global/industry-ecommerce.jpg`</td></tr>
+<tr><td>Manufacturing</td><td>COGS, inventory and production cost visibility.</td><td>`/global/industry-manufacturing.jpg`</td></tr>
+
+</table><h3>Full industries list (featured + additional)</h3>
+
+<li>Real estate &amp; construction â€” Project-wise accounting and escrow tracking.  </li>
+<li>Trading &amp; distribution â€” Inventory costing and supplier reconciliations.  </li>
+<li>E-commerce &amp; retail â€” Channel margins, returns and cash timing.  </li>
+<li>Manufacturing â€” COGS, inventory and production cost visibility.  </li>
+<li>Professional services &amp; consultancies â€” Utilisation, retainers and project profitability.  </li>
+<li>Hospitality &amp; F&amp;B â€” Outlet P&amp;L, cost control and seasonal cash.  </li>
+<li>Logistics &amp; freight â€” Working capital cycles and vendor credit terms.  </li>
+<li>Healthcare â€” Receivables, compliance costs and clinic reporting.  </li>
+<li>Technology &amp; SaaS â€” Revenue recognition and subscription metrics.  </li>
+
+<hr/>
+
+<h2>8. Markets</h2>
+
+<p><strong>UI pattern:</strong> Left copy + CTA. Right: country image cards. Only UAE is Live and links to `/global/uae`.</p>
+
+<table><tr><td>Field</td><td>Current content</td></tr>
+<tr><td>Eyebrow</td><td>Markets We Serve</td></tr>
+<tr><td>H2</td><td>A Global Delivery Model.</td></tr>
+<tr><td>Body</td><td>United Arab Emirates is live â€” accounting, VAT and corporate tax support for mainland and free-zone companies. More markets are on the way.</td></tr>
+<tr><td>CTA</td><td>Explore UAE â†’ `/global/uae`</td></tr>
+
+</table><h3>Markets (exactly 6)</h3>
+
+<table><tr><td>Name</td><td>Status</td><td>Image</td><td>Href</td></tr>
+<tr><td>United Arab Emirates</td><td>Live</td><td>`/global/market-uae.jpg`</td><td>`/global/uae`</td></tr>
+<tr><td>Wider GCC</td><td>Coming Soon</td><td>`/global/market-gcc.jpg`</td><td>â€”</td></tr>
+<tr><td>United Kingdom</td><td>Coming Soon</td><td>`/global/market-uk.jpg`</td><td>â€”</td></tr>
+<tr><td>United States</td><td>Coming Soon</td><td>`/global/market-us.jpg`</td><td>â€”</td></tr>
+<tr><td>Singapore</td><td>Coming Soon</td><td>`/global/market-singapore.jpg`</td><td>â€”</td></tr>
+<tr><td>Australia</td><td>Coming Soon</td><td>`/global/market-australia.jpg`</td><td>â€”</td></tr>
+
+</table><p><strong>Asset used in markets connectivity context:</strong> `/global/global-connectivity.png` (also used in confidentiality background)</p>
+
+<hr/>
+
+<h2>9. Confidentiality &amp; Control</h2>
+
+<p><strong>UI pattern:</strong> Full-bleed navy section over connectivity map. Eyebrow + H2 + short body + 4 icon labels.</p>
+
+<table><tr><td>Field</td><td>Current content</td></tr>
+<tr><td>Eyebrow</td><td>Confidentiality &amp; Control</td></tr>
+<tr><td>H2</td><td>Your financial data deserves disciplined care.</td></tr>
+<tr><td>Body</td><td>Your financial data is among your most sensitive assets. We handle it that way.</td></tr>
+
+</table><h3>Items (exactly 4 â€” label shown; detail is tooltip/title)</h3>
+
+<table><tr><td>Label</td><td>Detail</td></tr>
+<tr><td>NDA-led engagement</td><td>Non-disclosure agreements with the firm and every team member.</td></tr>
+<tr><td>Role-based access</td><td>Role-based, least-privilege access to your systems and files; you own the accounts and can revoke access anytime.</td></tr>
+<tr><td>Maker-checker review</td><td>Maker-checker review on every deliverable.</td></tr>
+<tr><td>Secure document exchange</td><td>Secure document exchange and backed-up working files.</td></tr>
+
+</table><h3>Asset</h3>
+
+<li>Background: `/global/global-connectivity.png`</li>
+
+<hr/>
+
+<h2>10. Why FinMates Global</h2>
+
+<p><strong>UI pattern:</strong> Soft radial background. Building fade on right. Eyebrow + H2. 4 left-aligned columns with icons/dividers.</p>
+
+<table><tr><td>Field</td><td>Current content</td></tr>
+<tr><td>Eyebrow</td><td>Why Finmates Global</td></tr>
+<tr><td>H2</td><td>Finance expertise that goes beyond the numbers.</td></tr>
+
+</table><h3>Points (exactly 4)</h3>
+
+<table><tr><td>Title</td><td>Body</td></tr>
+<tr><td>Backed by 16+ years of FinMates</td><td>The same founders and CA-led team behind our CFO, F&amp;A and tax practices.</td></tr>
+<tr><td>Finance leadership, not just data entry</td><td>Our virtual CFO practice means your numbers come with advice.</td></tr>
+<tr><td>Transparent by default</td><td>Fixed scope, written service levels and monthly reporting on what was done.</td></tr>
+<tr><td>One brand, one standard</td><td>FinMates Global works with FinMatesâ€™ India teams, so you can add tax, fundraising or CFO support later without changing providers.</td></tr>
+
+</table><h3>Asset</h3>
+
+<li>`/global/why-global-building.jpg`</li>
+
+<hr/>
+
+<h2>11. FAQ (`#faq`)</h2>
+
+<p><strong>UI pattern:</strong> Split layout â€” left eyebrow/heading + bubbles image; right chevron accordion. Data lives in `lib/global-faqs.ts`.</p>
+
+<table><tr><td>Field</td><td>Current content</td></tr>
+<tr><td>Eyebrow</td><td>Frequently Asked Questions</td></tr>
+<tr><td>Heading</td><td>Frequently asked questions</td></tr>
+
+</table><h3>FAQs (exactly 8)</h3>
+
+<table><tr><td>Question</td><td>Answer</td></tr>
+<tr><td>What does finance and accounting outsourcing include?</td><td>It covers the recurring finance work in your business: bookkeeping, payables, receivables, reconciliations, month-end close and reporting, with optional tax support, budgeting and virtual CFO services.</td></tr>
+<tr><td>Why outsource accounting to India?</td><td>India has a deep pool of qualified accountants, strong English-language skills and a mature outsourcing industry. That combination delivers accurate work at a lower total cost than hiring locally.</td></tr>
+<tr><td>How much does it cost?</td><td>Pricing depends on transaction volume, complexity and team size. We quote a clear monthly fee after the discovery call.</td></tr>
+<tr><td>How do you keep my data safe?</td><td>Through NDAs, role-based access, maker-checker review, secure file exchange and your ownership of all system accounts.</td></tr>
+<tr><td>Which accounting software do you work on?</td><td>We work on the software you already use. If you have none, we will help you choose and set one up.</td></tr>
+<tr><td>Can you work in my time zone?</td><td>Yes. We schedule regular calls within your business hours, and Indiaâ€™s time zone provides practical overlap with the Middle East and Asia-Pacific.</td></tr>
+<tr><td>Will I have a dedicated team?</td><td>Yes, on the dedicated team model. Other models use a shared team with a named lead.</td></tr>
+<tr><td>Can you file taxes in my country?</td><td>We prepare the workings and filing-ready data. Where local law requires a locally licensed professional to file or represent you, we coordinate with them.</td></tr>
+
+</table><h3>Asset</h3>
+
+<li>`/global/faq-bubbles.jpg`</li>
+
+<hr/>
+
+<h2>12. Enquiry (`#enquiry`)</h2>
+
+<p><strong>UI pattern:</strong> Navy section + green wave. Left: H2, body, Book a call CTA, desk graphic. Right: white form card. Disclaimer under section.</p>
+
+<table><tr><td>Field</td><td>Current content</td></tr>
+<tr><td>H2</td><td>Ready to build your finance team in India?</td></tr>
+<tr><td>Body</td><td>Tell us about your business and we will respond within one business day.</td></tr>
+<tr><td>CTA</td><td>Book a 30-minute call â†’ `/contact-us`</td></tr>
+<tr><td>Form heading</td><td>Submit your enquiry</td></tr>
+<tr><td>Form market</td><td>`global`</td></tr>
+<tr><td>Disclaimer</td><td>FinMates Global provides accounting, advisory and compliance-support services. Local statutory filings and audits are performed or signed off by appropriately licensed professionals where required by law.</td></tr>
+
+</table><h3>Form fields (UI contract â€” keep labels)</h3>
+
+<p>Required-style fields shown in UI:</p>
+<li>Full name*</li>
+<li>Work email*</li>
+<li>Phone / WhatsApp*</li>
+<li>Company name*</li>
+<li>Country*</li>
+<li>Industry*</li>
+<li>Service needed*</li>
+<li>Approximate monthly transactions</li>
+<li>Message</li>
+<li>Privacy consent checkbox</li>
+<li>Submit: Submit enquiry</li>
+
+<h3>Asset</h3>
+
+<li>`/global/enquiry-desk.jpg`</li>
+
+<hr/>
+
+<h2>Section order checklist (must stay in this order)</h2>
+
+<li>Hero  </li>
+<li>Why India  </li>
+<li>Services  </li>
+<li>Dedicated team  </li>
+<li>Engagement models  </li>
+<li>Process  </li>
+<li>Industries  </li>
+<li>Markets  </li>
+<li>Confidentiality  </li>
+<li>Why FinMates Global  </li>
+<li>FAQ  </li>
+<li>Enquiry  </li>
+
+<hr/>
+
+<h2>Output format for content rewrites</h2>
+
+<p>When rewriting, return content as:</p>
+
+<p>```md</p>
+<h2>[Section name]</h2>
+<h3>Fields</h3>
+<li>eyebrow:</li>
+<li>h1/h2:</li>
+<li>body:</li>
+<h3>Lists</h3>
+<li>item:</li>
+<p>```</p>
+
+<p>Keep counts exact (e.g. 9 services, 4 roles, 5 steps, 8 FAQs). Do not add or remove cards unless asked.</p>
+
+</body></html>

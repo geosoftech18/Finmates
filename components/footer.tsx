@@ -1,7 +1,7 @@
 export default function Footer() {
     return (
       <footer className="w-full bg-p-3">
-        <div className="m-auto max-w-7xl space-y-12 md:space-y-20 px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+        <div className="m-auto max-w-[90rem] space-y-12 md:space-y-20 px-6 md:px-10 py-12 md:py-20">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
             <ul className="space-y-3">
               <h3 className="text-lg md:text-xl font-bold text-gray-200">Company</h3>
@@ -77,6 +77,16 @@ export default function Footer() {
               <li>
                 <a className="text-sm md:text-base text-gray-200 hover:text-white transition-colors" href="/city/indore">
                   Indore
+                </a>
+              </li>
+              <li>
+                <a className="text-sm md:text-base text-gray-200 hover:text-white transition-colors" href="/global">
+                  FinMates Global
+                </a>
+              </li>
+              <li>
+                <a className="text-sm md:text-base text-gray-200 hover:text-white transition-colors" href="/global/uae">
+                  UAE
                 </a>
               </li>
             </ul>

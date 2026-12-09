@@ -9,10 +9,10 @@ const NAV_LINKS: NavLink[] = [
   { name: "Home", url: "/" },
   { name: "About", url: "/about" },
   { name: "Services", url: "/services" },
+  // { name: "Global", url: "/global" },
   { name: "Blog", url: "/blog" },
   { name: "Careers", url: "/careers" },
   { name: "Contact Us", url: "/contact-us" },
- 
 ]
 
 export default function FinmatesHeader() {
@@ -125,7 +125,7 @@ export default function FinmatesHeader() {
         </button>
       </div>
 
-      <div className="relative mx-auto flex w-full max-w-7xl justify-between gap-4 py-4 md:px-10">
+      <div className="relative mx-auto flex w-full max-w-[90rem] justify-between gap-4 py-4 md:px-10">
         {/* Logo */}
         <a href="/" aria-label="Finmates">
           <img
