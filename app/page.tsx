@@ -380,7 +380,7 @@ export default function Home() {
     {
       name: "Sumit Khasgiwala",
       position: "Co Founder & Lead Taxation",
-      image: "/team/CA Sumit Khasgiwala.png?height=200&width=300",
+      image: "/team/sumit-khasgiwala.jpeg?height=200&width=300",
       bio: "Expert in taxation and regulatory compliance with extensive experience in helping businesses navigate complex tax landscapes.",
       expertise: ["Tax Planning", "Regulatory Compliance", "GST Advisory", "Corporate Taxation"],
       contact: {
