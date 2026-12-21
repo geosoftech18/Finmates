@@ -3,8 +3,10 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, ChevronLeft, ChevronRight, type LucideIcon } from 'lucide-react'
 
-const HERO_GREEN = '#2faf4a'
-const HERO_NAVY = '#0b1f3a'
+import { FM_BLUE, FM_INDIGO } from '@/components/global/theme'
+
+const HERO_GREEN = FM_BLUE
+const HERO_NAVY = FM_INDIGO
 
 export type GlobalServiceItem = {
   icon: LucideIcon

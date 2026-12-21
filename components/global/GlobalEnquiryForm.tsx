@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import PhoneInput from 'react-phone-input-2'
+import { FM_BLUE, FM_INDIGO } from '@/components/global/theme'
 
 type Market = 'global' | 'uae'
 
@@ -56,7 +57,8 @@ const COUNTRIES = [
 
 const TRANSACTION_RANGES = ['Under 100', '100–200', '200–500', '500–1,000', '1,000+', 'Not sure']
 
-const GREEN = '#2faf4a'
+const GREEN = FM_BLUE
+const HEADING = FM_INDIGO
 
 export default function GlobalEnquiryForm({
   market,
@@ -123,7 +125,7 @@ export default function GlobalEnquiryForm({
     return (
       <div className="rounded-2xl bg-white border border-slate-100 p-8 text-center shadow-lg">
         <CheckCircle2 className="w-12 h-12 mx-auto mb-4" style={{ color: GREEN }} />
-        <h3 className="text-xl font-bold mb-2" style={{ color: '#002244' }}>
+        <h3 className="text-xl font-bold mb-2" style={{ color: HEADING }}>
           Thank you — we received your enquiry
         </h3>
         <p className="text-slate-600 text-sm leading-relaxed">
@@ -134,14 +136,14 @@ export default function GlobalEnquiryForm({
   }
 
   const field =
-    'w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#2faf4a] focus:ring-2 focus:ring-[#2faf4a]/15'
+    'w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1496D1] focus:ring-2 focus:ring-[#1496D1]/15'
 
   const label = 'block text-[12px] font-semibold mb-1.5'
-  const labelStyle = { color: '#002244' }
+  const labelStyle = { color: HEADING }
 
   return (
     <div className="rounded-2xl bg-white border border-slate-100 p-6 sm:p-8 shadow-[0_18px_50px_rgba(0,20,50,0.18)]">
-      <h3 className="text-xl sm:text-2xl font-bold mb-5" style={{ color: '#002244' }}>
+      <h3 className="text-xl sm:text-2xl font-bold mb-5" style={{ color: HEADING }}>
         {heading}
       </h3>
       {subheading ? (
@@ -190,7 +192,7 @@ export default function GlobalEnquiryForm({
             placeholder="Enter phone / WhatsApp"
             enableSearch
             containerClass="!w-full"
-            inputClass="!w-full !h-[42px] !rounded-lg !border !border-slate-200 !bg-white !pl-12 !pr-3.5 !text-sm !text-slate-800 placeholder:!text-slate-400 !outline-none focus:!border-[#2faf4a] focus:!ring-2 focus:!ring-[#2faf4a]/15"
+            inputClass="!w-full !h-[42px] !rounded-lg !border !border-slate-200 !bg-white !pl-12 !pr-3.5 !text-sm !text-slate-800 placeholder:!text-slate-400 !outline-none focus:!border-[#1496D1] focus:!ring-2 focus:!ring-[#1496D1]/15"
             buttonClass="!bg-white !border !border-slate-200 !rounded-l-lg hover:!bg-slate-50"
             dropdownClass="!border !border-slate-200 !rounded-xl !shadow-lg overflow-hidden"
             buttonStyle={{ border: '1px solid rgb(226, 232, 240)' }}
@@ -315,7 +317,7 @@ export default function GlobalEnquiryForm({
             type="checkbox"
             checked={form.consent}
             onChange={(e) => update('consent', e.target.checked)}
-            className="mt-0.5 accent-[#2faf4a]"
+            className="mt-0.5 accent-[#1496D1]"
           />
           <label htmlFor="consent" className="text-xs text-slate-500 leading-relaxed">
             I agree to the{' '}
@@ -334,7 +336,7 @@ export default function GlobalEnquiryForm({
             disabled={submitting}
             className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
             style={{
-              background: `linear-gradient(90deg, ${GREEN} 0%, #3bc45a 55%, #35b8d8 100%)`,
+              background: `linear-gradient(90deg, ${GREEN} 0%, ${HEADING} 55%, #35b8d8 100%)`,
             }}
           >
             {submitting ? 'Sending…' : market === 'uae' ? 'Request a Proposal' : 'Submit enquiry'}
@@ -343,7 +345,7 @@ export default function GlobalEnquiryForm({
           {showSecondaryCta ? (
             <a
               href="/contact-us"
-              className="inline-flex w-full items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold border border-slate-200 text-slate-700 hover:border-[#2faf4a] hover:text-[#2faf4a] transition-colors"
+              className="inline-flex w-full items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold border border-slate-200 text-slate-700 hover:border-[#1496D1] hover:text-[#1496D1] transition-colors"
             >
               Book a 30-minute call
             </a>

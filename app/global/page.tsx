@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import FinmatesHeader from '@/components/header2'
+import GlobalHeader from '@/components/global/GlobalHeader'
 import Footer from '@/components/footer'
 import MagnetIcon from '@/components/MagneticCursor'
 import JsonLd from '@/components/seo/JsonLd'
@@ -61,7 +61,7 @@ export default function GlobalPage() {
       />
       <div className="min-h-screen bg-white text-p-3">
         <MagnetIcon />
-        <FinmatesHeader />
+        <GlobalHeader />
         <main>
           <GlobalLanding />
           <Footer />

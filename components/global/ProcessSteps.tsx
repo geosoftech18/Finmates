@@ -3,8 +3,10 @@
 import { useEffect, useState } from 'react'
 import { ChevronRight, type LucideIcon } from 'lucide-react'
 
-const HERO_GREEN = '#2faf4a'
-const HERO_NAVY = '#0b1f3a'
+import { FM_BLUE, FM_INDIGO } from '@/components/global/theme'
+
+const HERO_GREEN = FM_BLUE
+const HERO_NAVY = FM_INDIGO
 
 export type ProcessStepItem = {
   title: string
@@ -29,7 +31,7 @@ export default function ProcessSteps({ steps }: { steps: ProcessStepItem[] }) {
       {/* Desktop connector */}
       <div
         className="hidden lg:block absolute top-10 left-[10%] right-[10%] h-px overflow-hidden"
-        style={{ backgroundColor: 'rgba(47,175,74,0.22)' }}
+        style={{ backgroundColor: 'rgba(20,150,209,0.22)' }}
         aria-hidden
       >
         <div
@@ -69,9 +71,9 @@ export default function ProcessSteps({ steps }: { steps: ProcessStepItem[] }) {
                 className="relative z-10 flex items-center justify-center w-[4.5rem] h-[4.5rem] lg:w-20 lg:h-20 rounded-full bg-white mb-4 lg:mb-5 transition-all duration-500"
                 style={{
                   boxShadow: isActive
-                    ? `0 0 0 3px ${HERO_GREEN}, 0 12px 28px rgba(47,175,74,0.28)`
+                    ? `0 0 0 3px ${HERO_GREEN}, 0 12px 28px rgba(20,150,209,0.28)`
                     : isDone
-                      ? `0 0 0 2px rgba(47,175,74,0.45), 0 8px 20px rgba(15,40,70,0.12)`
+                      ? `0 0 0 2px rgba(20,150,209,0.45), 0 8px 20px rgba(15,40,70,0.12)`
                       : '0 8px 24px rgba(15, 40, 70, 0.12), 0 0 0 1px rgba(15, 40, 70, 0.04)',
                   transform: isActive ? 'scale(1.08)' : 'scale(1)',
                 }}
@@ -104,7 +106,7 @@ export default function ProcessSteps({ steps }: { steps: ProcessStepItem[] }) {
       <ol className="sm:hidden relative pl-2">
         <div
           className="absolute left-[27px] top-4 bottom-4 w-px"
-          style={{ backgroundColor: 'rgba(47,175,74,0.2)' }}
+          style={{ backgroundColor: 'rgba(20,150,209,0.2)' }}
           aria-hidden
         />
         <div
@@ -131,9 +133,9 @@ export default function ProcessSteps({ steps }: { steps: ProcessStepItem[] }) {
                 className="relative z-10 flex items-center justify-center w-14 h-14 rounded-full bg-white shrink-0 transition-all duration-500"
                 style={{
                   boxShadow: isActive
-                    ? `0 0 0 3px ${HERO_GREEN}, 0 10px 22px rgba(47,175,74,0.28)`
+                    ? `0 0 0 3px ${HERO_GREEN}, 0 10px 22px rgba(20,150,209,0.28)`
                     : isDone
-                      ? `0 0 0 2px rgba(47,175,74,0.4), 0 6px 16px rgba(15,40,70,0.1)`
+                      ? `0 0 0 2px rgba(20,150,209,0.4), 0 6px 16px rgba(15,40,70,0.1)`
                       : '0 6px 16px rgba(15,40,70,0.1), 0 0 0 1px rgba(15,40,70,0.04)',
                   transform: isActive ? 'scale(1.06)' : 'scale(1)',
                 }}

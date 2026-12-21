@@ -46,10 +46,12 @@ import GlobalServicesSection from '@/components/global/GlobalServicesSection'
 import TeamRolesCarousel from '@/components/global/TeamRolesCarousel'
 import ProcessSteps from '@/components/global/ProcessSteps'
 import IndustriesFeaturedSection from '@/components/global/IndustriesFeaturedSection'
+import GlobalLeadershipSection from '@/components/global/GlobalLeadershipSection'
+import { FM_BLUE, FM_GREY, FM_INDIGO, FM_NAVY, FM_NAVY_MID } from '@/components/global/theme'
 import { globalFaqs } from '@/lib/global-faqs'
 
-const HERO_GREEN = '#2faf4a'
-const HERO_NAVY = '#0b1f3a'
+const HERO_GREEN = FM_BLUE
+const HERO_NAVY = FM_INDIGO
 
 const trustItems = [
   { bold: '16+', rest: 'Years of Finance Experience', icon: CalendarDays },
@@ -285,7 +287,7 @@ function MarketCard({ market }: { market: MarketItem }) {
       className="group relative overflow-hidden rounded-xl h-[160px] sm:h-[180px] shadow-md"
       style={{
         boxShadow: isLive
-          ? '0 10px 28px rgba(47,175,74,0.22)'
+          ? '0 10px 28px rgba(20,150,209,0.22)'
           : '0 10px 24px rgba(15,40,70,0.12)',
       }}
     >
@@ -298,7 +300,7 @@ function MarketCard({ market }: { market: MarketItem }) {
         className="absolute inset-0"
         style={{
           background: isLive
-            ? 'linear-gradient(to top, rgba(0,26,51,0.92) 0%, rgba(0,26,51,0.45) 45%, rgba(47,175,74,0.15) 100%)'
+            ? 'linear-gradient(to top, rgba(0,26,51,0.92) 0%, rgba(0,26,51,0.45) 45%, rgba(20,150,209,0.15) 100%)'
             : 'linear-gradient(to top, rgba(0,26,51,0.9) 0%, rgba(0,26,51,0.4) 50%, transparent 100%)',
         }}
       />
@@ -306,22 +308,22 @@ function MarketCard({ market }: { market: MarketItem }) {
       <div className="absolute top-2.5 right-2.5 z-10">
         <span
           className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide backdrop-blur-sm ${
-            isLive ? 'text-[#0b3d1f]' : 'text-white'
+            isLive ? 'text-white' : 'text-white'
           }`}
           style={{
             backgroundColor: isLive ? HERO_GREEN : 'rgba(0,0,0,0.45)',
-            boxShadow: isLive ? '0 0 14px rgba(47,175,74,0.4)' : undefined,
+            boxShadow: isLive ? '0 0 14px rgba(20,150,209,0.4)' : undefined,
           }}
         >
           {isLive && (
             <span className="relative flex h-1.5 w-1.5">
               <span
                 className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
-                style={{ backgroundColor: '#0b3d1f' }}
+                style={{ backgroundColor: '#ffffff' }}
               />
               <span
                 className="relative inline-flex rounded-full h-1.5 w-1.5"
-                style={{ backgroundColor: '#0b3d1f' }}
+                style={{ backgroundColor: '#ffffff' }}
               />
             </span>
           )}
@@ -461,7 +463,7 @@ export default function GlobalLanding() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden pt-36 lg:pt-26 pb-5 lg:pb-6">
+      <section className="relative overflow-hidden pt-36 lg:pt-36 pb-5 lg:pb-6">
         {/* Cityscape background */}
         <div className="absolute inset-0 pointer-events-none" aria-hidden>
           <div
@@ -612,7 +614,7 @@ export default function GlobalLanding() {
                   </p>
                   <div
                     className="flex items-center justify-center w-7 h-7 rounded-md"
-                    style={{ backgroundColor: 'rgba(47,175,74,0.12)' }}
+                    style={{ backgroundColor: 'rgba(20,150,209,0.12)' }}
                   >
                     <TrendingUp className="w-3.5 h-3.5" style={{ color: HERO_GREEN }} />
                   </div>
@@ -664,7 +666,7 @@ export default function GlobalLanding() {
 
         <div className="relative max-w-[90rem] mx-auto px-6 md:px-10">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-16 items-center">
-            {/* Left — angled image with green→cyan edge stroke */}
+            {/* Left — angled image with blue→cyan edge stroke */}
             <div className="lg:col-span-5 relative z-10">
               <div
                 className="relative w-full max-w-[480px] mx-auto lg:mx-0 aspect-[3/4]"
@@ -766,13 +768,13 @@ export default function GlobalLanding() {
         className="relative overflow-hidden py-10 lg:py-12"
         style={{
           background:
-            'radial-gradient(ellipse 85% 70% at 30% 20%, #ffffff 0%, #f3f8fc 52%, #eaf2f8 100%)',
+            `radial-gradient(ellipse 85% 70% at 30% 20%, #ffffff 0%, ${FM_GREY} 52%, #eef2f7 100%)`,
         }}
       >
         <div
           className="pointer-events-none absolute -right-20 top-10 w-[280px] h-[280px] rounded-full opacity-40 blur-3xl"
           style={{
-            background: 'radial-gradient(circle, rgba(47,175,74,0.18) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(20,150,209,0.18) 0%, transparent 70%)',
           }}
           aria-hidden
         />
@@ -833,7 +835,7 @@ export default function GlobalLanding() {
       <section
         className="relative overflow-hidden py-10 lg:py-12"
         style={{
-          background: 'linear-gradient(135deg, #001a33 0%, #002244 48%, #0a3558 100%)',
+          background: `linear-gradient(135deg, ${FM_NAVY} 0%, ${FM_NAVY_MID} 48%, #244a78 100%)`,
         }}
       >
         <div
@@ -841,7 +843,7 @@ export default function GlobalLanding() {
           aria-hidden
           style={{
             backgroundImage:
-              'radial-gradient(ellipse 50% 60% at 78% 45%, rgba(47,175,74,0.18), transparent 70%)',
+              'radial-gradient(ellipse 50% 60% at 78% 45%, rgba(20,150,209,0.18), transparent 70%)',
           }}
         />
 
@@ -1026,7 +1028,7 @@ export default function GlobalLanding() {
       </section>
 
       {/* Industries */}
-      <section className="relative overflow-hidden py-12 lg:py-14 bg-white">
+      <section id="industries" className="relative overflow-hidden py-12 lg:py-14 bg-white">
         <div className="relative max-w-[90rem] mx-auto px-6 md:px-10">
           <IndustriesFeaturedSection
             heading="Finance Expertise Across Industries"
@@ -1043,7 +1045,7 @@ export default function GlobalLanding() {
         </div>
       </section>
 
-     
+      <GlobalLeadershipSection />
 
       {/* Confidentiality — navy-only gradient + connectivity map */}
       <section
@@ -1101,7 +1103,7 @@ export default function GlobalLanding() {
                     <Icon
                       className="w-6 h-6 text-white"
                       strokeWidth={1.5}
-                      style={{ filter: 'drop-shadow(0 0 6px rgba(47,175,74,0.45))' }}
+                      style={{ filter: 'drop-shadow(0 0 6px rgba(20,150,209,0.45))' }}
                     />
                     <p className="text-[13px] sm:text-sm font-semibold text-white leading-snug">
                       {item.label}
@@ -1116,10 +1118,11 @@ export default function GlobalLanding() {
 
       {/* Why FinMates Global */}
       <section
+        id="why-finmates"
         className="relative overflow-hidden py-16 lg:py-[4.5rem]"
         style={{
           background:
-            'radial-gradient(ellipse 90% 70% at 38% 42%, #ffffff 0%, #f3f8fc 55%, #e8f1f8 100%)',
+            `radial-gradient(ellipse 90% 70% at 38% 42%, #ffffff 0%, ${FM_GREY} 55%, #eef2f7 100%)`,
         }}
       >
         {/* Building graphic — right side only */}
@@ -1151,7 +1154,7 @@ export default function GlobalLanding() {
             </div>
             <h2
               className="text-2xl sm:text-3xl lg:text-[2.35rem] font-extrabold tracking-tight leading-[1.2]"
-              style={{ color: '#002244' }}
+              style={{ color: HERO_NAVY }}
             >
               Finance expertise that goes beyond the numbers.
             </h2>
@@ -1174,7 +1177,7 @@ export default function GlobalLanding() {
                   />
                   <h3
                     className="text-[15px] sm:text-base font-bold mb-2.5 leading-snug"
-                    style={{ color: '#002244' }}
+                    style={{ color: HERO_NAVY }}
                   >
                     {item.title}
                   </h3>
@@ -1189,7 +1192,7 @@ export default function GlobalLanding() {
       </section>
 
        {/* Markets — separate section */}
-       <section className="relative overflow-hidden py-12 lg:py-14 bg-white">
+       <section id="countries" className="relative overflow-hidden py-12 lg:py-14 bg-white">
         <div className="relative max-w-[90rem] mx-auto px-6 md:px-10">
           <div className="flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-6">
             {/* Left — text */}
@@ -1241,7 +1244,7 @@ export default function GlobalLanding() {
         id="enquiry"
         className="relative overflow-hidden py-16 lg:py-20"
         style={{
-          background: `linear-gradient(135deg, ${HERO_NAVY} 0%, #0a2744 42%, #0c3052 100%)`,
+          background: `linear-gradient(135deg, ${FM_NAVY} 0%, ${FM_NAVY_MID} 42%, #244a78 100%)`,
         }}
       >
         {/* Green wave behind the form */}
@@ -1249,7 +1252,7 @@ export default function GlobalLanding() {
           className="pointer-events-none absolute -right-24 top-1/2 -translate-y-1/2 w-[55%] h-[120%] opacity-90"
           style={{
             background:
-              'radial-gradient(ellipse at 70% 45%, rgba(47,175,74,0.55) 0%, rgba(47,175,74,0.22) 38%, transparent 68%)',
+              'radial-gradient(ellipse at 70% 45%, rgba(20,150,209,0.55) 0%, rgba(20,150,209,0.22) 38%, transparent 68%)',
           }}
           aria-hidden
         />
@@ -1257,7 +1260,7 @@ export default function GlobalLanding() {
           className="pointer-events-none absolute right-0 bottom-0 w-[48%] h-[55%]"
           style={{
             background:
-              'linear-gradient(160deg, transparent 20%, rgba(47,175,74,0.35) 55%, rgba(58,200,90,0.55) 100%)',
+              'linear-gradient(160deg, transparent 20%, rgba(20,150,209,0.35) 55%, rgba(58,200,90,0.55) 100%)',
             clipPath: 'polygon(18% 100%, 100% 35%, 100% 100%)',
           }}
           aria-hidden
@@ -1275,7 +1278,7 @@ export default function GlobalLanding() {
               href="/contact-us"
               className="inline-flex w-fit items-center gap-2.5 px-6 py-3 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-90"
               style={{
-                background: `linear-gradient(90deg, ${HERO_GREEN} 0%, #3bc45a 60%, #35b8d8 100%)`,
+                background: `linear-gradient(90deg, ${HERO_GREEN} 0%, #3B3D99 60%, #35b8d8 100%)`,
               }}
             >
               <Calendar className="w-4 h-4" strokeWidth={2.2} />

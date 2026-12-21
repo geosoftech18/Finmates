@@ -3,8 +3,10 @@
 import { useState } from 'react'
 import { ArrowRight, ChevronLeft, ChevronRight, type LucideIcon } from 'lucide-react'
 
-const HERO_GREEN = '#2faf4a'
-const HERO_NAVY = '#0b1f3a'
+import { FM_BLUE, FM_INDIGO } from '@/components/global/theme'
+
+const HERO_GREEN = FM_BLUE
+const HERO_NAVY = FM_INDIGO
 
 export type IndustryFeaturedItem = {
   name: string
@@ -99,7 +101,7 @@ export default function IndustriesFeaturedSection({
         </p>
         <div className="flex items-center gap-3">
           <a
-            href="#all-industries"
+            href="#industries"
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-sm font-semibold bg-white hover:bg-slate-50 transition-colors"
             style={{ color: HERO_GREEN, border: `1.5px solid ${HERO_GREEN}` }}
           >
@@ -111,7 +113,7 @@ export default function IndustriesFeaturedSection({
               type="button"
               onClick={goPrev}
               aria-label="Previous industries"
-              className="w-9 h-9 rounded-md flex items-center justify-center bg-white border border-slate-200 text-slate-600 hover:border-[#2faf4a] hover:text-[#2faf4a] transition-colors"
+              className="w-9 h-9 rounded-md flex items-center justify-center bg-white border border-slate-200 text-slate-600 hover:border-[#1496D1] hover:text-[#1496D1] transition-colors"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -119,7 +121,7 @@ export default function IndustriesFeaturedSection({
               type="button"
               onClick={goNext}
               aria-label="Next industries"
-              className="w-9 h-9 rounded-md flex items-center justify-center bg-white border border-slate-200 text-slate-600 hover:border-[#2faf4a] hover:text-[#2faf4a] transition-colors"
+              className="w-9 h-9 rounded-md flex items-center justify-center bg-white border border-slate-200 text-slate-600 hover:border-[#1496D1] hover:text-[#1496D1] transition-colors"
             >
               <ChevronRight className="w-4 h-4" />
             </button>

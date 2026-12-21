@@ -2,11 +2,12 @@
 
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
+import { FM_BLUE, FM_BLUE_RGB, FM_INDIGO } from '@/components/global/theme'
 
 export type GlobalFaqItem = { question: string; answer: string }
 
-const GREEN = '#2faf4a'
-const NAVY = '#002244'
+const GREEN = FM_BLUE
+const NAVY = FM_INDIGO
 
 export default function GlobalFaq({
   faqs,
@@ -24,7 +25,7 @@ export default function GlobalFaq({
         className="pointer-events-none absolute -left-16 bottom-0 w-[380px] h-[280px] opacity-50"
         style={{
           background:
-            'radial-gradient(ellipse at bottom left, rgba(47,175,74,0.28) 0%, rgba(0,139,208,0.16) 42%, transparent 70%)',
+            `radial-gradient(ellipse at bottom left, rgba(${FM_BLUE_RGB},0.28) 0%, rgba(${FM_BLUE_RGB},0.14) 42%, transparent 70%)`,
         }}
         aria-hidden
       />

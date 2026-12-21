@@ -31,10 +31,12 @@ import GlobalFaq from '@/components/global/GlobalFaq'
 import GlobalEnquiryForm from '@/components/global/GlobalEnquiryForm'
 import GlobalServicesSection from '@/components/global/GlobalServicesSection'
 import IndustriesFeaturedSection from '@/components/global/IndustriesFeaturedSection'
+import GlobalLeadershipSection from '@/components/global/GlobalLeadershipSection'
+import { FM_BLUE, FM_GREY, FM_INDIGO, FM_NAVY, FM_NAVY_MID } from '@/components/global/theme'
 import { uaeFaqs } from '@/lib/global-faqs'
 
-const HERO_GREEN = '#2faf4a'
-const HERO_NAVY = '#0b1f3a'
+const HERO_GREEN = FM_BLUE
+const HERO_NAVY = FM_INDIGO
 
 const trustItems = [
   { label: 'Mainland & free-zone experience', icon: Building2 },
@@ -226,7 +228,7 @@ export default function UaeLanding() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden pt-36 lg:pt-28 pb-0 bg-white">
+      <section className="relative overflow-hidden pt-36 lg:pt-36 pb-0 bg-white">
         {/* Dubai skyline background */}
         <div className="absolute inset-0 pointer-events-none" aria-hidden>
           {/* Mobile: full-bleed skyline + soft white gradient for readable copy */}
@@ -283,7 +285,7 @@ export default function UaeLanding() {
             {/* Left copy */}
             <div className="relative z-10 lg:col-span-5 xl:col-span-5 pb-5 lg:pb-14 pt-1">
               <h1
-                className="text-[1.55rem] sm:text-[2.1rem] lg:text-[2.75rem] xl:text-[3.1rem] font-extrabold leading-[1.15] tracking-tight mb-3 lg:mb-4"
+                className="text-[1.55rem] sm:text-[2.1rem] lg:text-[2.75rem] xl:text-[3rem] font-extrabold leading-[1.15] tracking-tight mb-3 lg:mb-4"
                 style={{ color: HERO_NAVY }}
               >
                 Outsourced Accounting, VAT &amp; Corporate Tax Support for{' '}
@@ -397,7 +399,7 @@ export default function UaeLanding() {
         className="relative overflow-hidden py-14 lg:py-16"
         style={{
           background:
-            'radial-gradient(ellipse 80% 70% at 70% 40%, #ffffff 0%, #f5f9fc 55%, #eef4f9 100%)',
+            `radial-gradient(ellipse 80% 70% at 70% 40%, #ffffff 0%, ${FM_GREY} 55%, #eef2f7 100%)`,
         }}
       >
         <div className="relative max-w-[90rem] mx-auto px-6 md:px-10">
@@ -446,13 +448,13 @@ export default function UaeLanding() {
         className="relative overflow-hidden py-10 lg:py-12"
         style={{
           background:
-            'radial-gradient(ellipse 85% 70% at 30% 20%, #ffffff 0%, #f3f8fc 52%, #eaf2f8 100%)',
+            `radial-gradient(ellipse 85% 70% at 30% 20%, #ffffff 0%, ${FM_GREY} 52%, #eef2f7 100%)`,
         }}
       >
         <div
           className="pointer-events-none absolute -right-20 top-10 w-[280px] h-[280px] rounded-full opacity-40 blur-3xl"
           style={{
-            background: 'radial-gradient(circle, rgba(47,175,74,0.18) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(20,150,209,0.18) 0%, transparent 70%)',
           }}
           aria-hidden
         />
@@ -511,7 +513,7 @@ export default function UaeLanding() {
         className="relative overflow-hidden py-14 lg:py-16"
         style={{
           background:
-            'radial-gradient(ellipse 80% 70% at 75% 35%, #ffffff 0%, #f4f8fc 50%, #eaf2f8 100%)',
+            `radial-gradient(ellipse 80% 70% at 75% 35%, #ffffff 0%, ${FM_GREY} 50%, #eef2f7 100%)`,
         }}
       >
         <div className="relative max-w-[90rem] mx-auto px-6 md:px-10 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -549,12 +551,12 @@ export default function UaeLanding() {
               const mobileNavy = i % 2 === 0
               const desktopNavy = i === 0 || i === 3
               const navyGradient = {
-                background: `linear-gradient(145deg, ${HERO_NAVY} 0%, #0a3558 100%)`,
-                boxShadow: '0 14px 32px rgba(11,31,58,0.18)',
+                background: `linear-gradient(145deg, ${FM_NAVY} 0%, ${FM_NAVY_MID} 100%)`,
+                boxShadow: '0 14px 32px rgba(16,36,62,0.18)',
               }
               const greenGradient = {
-                background: `linear-gradient(145deg, ${HERO_GREEN} 0%, #249a3d 100%)`,
-                boxShadow: '0 14px 32px rgba(47,175,74,0.22)',
+                background: `linear-gradient(145deg, ${HERO_GREEN} 0%, #0f7fb3 100%)`,
+                boxShadow: '0 14px 32px rgba(20,150,209,0.22)',
               }
 
               return (
@@ -602,7 +604,7 @@ export default function UaeLanding() {
         className="relative overflow-hidden py-14 lg:py-16"
         style={{
           background:
-            'radial-gradient(ellipse 85% 70% at 50% 0%, #ffffff 0%, #f3f8fc 48%, #e8f1f8 100%)',
+            `radial-gradient(ellipse 85% 70% at 50% 0%, #ffffff 0%, ${FM_GREY} 48%, #eef2f7 100%)`,
         }}
       >
         <div className="relative max-w-[90rem] mx-auto px-6 md:px-10">
@@ -680,7 +682,7 @@ export default function UaeLanding() {
 
                     <div
                       className="rounded-xl px-4 py-3.5"
-                      style={{ backgroundColor: 'rgba(47,175,74,0.08)' }}
+                      style={{ backgroundColor: 'rgba(20,150,209,0.08)' }}
                     >
                       <p
                         className="text-[11px] font-bold tracking-[0.12em] uppercase mb-1.5"
@@ -707,7 +709,7 @@ export default function UaeLanding() {
         className="relative overflow-hidden py-14 lg:py-16"
         style={{
           background:
-            'radial-gradient(ellipse 85% 70% at 20% 40%, #ffffff 0%, #f4f8fc 55%, #eaf2f8 100%)',
+            `radial-gradient(ellipse 85% 70% at 20% 40%, #ffffff 0%, ${FM_GREY} 55%, #eef2f7 100%)`,
         }}
       >
         <div className="relative max-w-[90rem] mx-auto px-6 md:px-10 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
@@ -769,18 +771,18 @@ export default function UaeLanding() {
           <div
             className="relative overflow-hidden rounded-2xl p-7 sm:p-8 lg:p-9"
             style={{
-              background: `linear-gradient(145deg, ${HERO_NAVY} 0%, #0a3558 55%, #0d4a3a 120%)`,
-              boxShadow: '0 18px 40px rgba(11,31,58,0.22)',
+              background: `linear-gradient(145deg, ${FM_NAVY} 0%, ${FM_NAVY_MID} 55%, #3B3D99 120%)`,
+              boxShadow: '0 18px 40px rgba(16,36,62,0.22)',
             }}
           >
             <div
               className="pointer-events-none absolute -right-16 -top-16 w-48 h-48 rounded-full opacity-40 blur-2xl"
-              style={{ background: 'radial-gradient(circle, rgba(47,175,74,0.45), transparent 70%)' }}
+              style={{ background: 'radial-gradient(circle, rgba(20,150,209,0.45), transparent 70%)' }}
               aria-hidden
             />
             <div
               className="pointer-events-none absolute -left-10 bottom-0 w-40 h-40 rounded-full opacity-30 blur-2xl"
-              style={{ background: 'radial-gradient(circle, rgba(0,139,208,0.35), transparent 70%)' }}
+              style={{ background: 'radial-gradient(circle, rgba(59,61,153,0.35), transparent 70%)' }}
               aria-hidden
             />
 
@@ -801,7 +803,7 @@ export default function UaeLanding() {
                       className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0"
                       style={{
                         backgroundColor: HERO_GREEN,
-                        boxShadow: '0 6px 14px rgba(47,175,74,0.35)',
+                        boxShadow: '0 6px 14px rgba(20,150,209,0.35)',
                       }}
                     >
                       {i + 1}
@@ -818,7 +820,7 @@ export default function UaeLanding() {
       </section>
 
       {/* Industries — same UI as Global */}
-      <section className="relative overflow-hidden py-12 lg:py-14 bg-white">
+      <section id="industries" className="relative overflow-hidden py-12 lg:py-14 bg-white">
         <div className="relative max-w-[90rem] mx-auto px-6 md:px-10">
           <IndustriesFeaturedSection
             heading="Industries we support in the UAE"
@@ -835,9 +837,12 @@ export default function UaeLanding() {
         </div>
       </section>
 
-     
+      <GlobalLeadershipSection
+        heading="Meet the People Behind FinMates Global"
+        subheading="UAE clients entrust us with books, VAT workings and tax-ready schedules. These are the founders accountable for that work."
+      />
 
-      <section className="py-20 lg:py-24" style={{ backgroundColor: '#002244' }}>
+      <section className="py-20 lg:py-24" style={{ backgroundColor: FM_NAVY }}>
         <div className="max-w-[90rem] mx-auto px-6 md:px-10">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-8">
             Why UAE businesses choose FinMates Global
@@ -875,14 +880,14 @@ export default function UaeLanding() {
         id="enquiry"
         className="relative overflow-hidden py-16 lg:py-20"
         style={{
-          background: `linear-gradient(135deg, ${HERO_NAVY} 0%, #0a2744 42%, #0c3052 100%)`,
+          background: `linear-gradient(135deg, ${FM_NAVY} 0%, ${FM_NAVY_MID} 42%, #244a78 100%)`,
         }}
       >
         <div
           className="pointer-events-none absolute -right-24 top-1/2 -translate-y-1/2 w-[55%] h-[120%] opacity-90"
           style={{
-            background:
-              'radial-gradient(ellipse at 70% 45%, rgba(47,175,74,0.55) 0%, rgba(47,175,74,0.22) 38%, transparent 68%)',
+          background:
+            `radial-gradient(ellipse at 70% 45%, rgba(20,150,209,0.55) 0%, rgba(20,150,209,0.22) 38%, transparent 68%)`,
           }}
           aria-hidden
         />
@@ -890,7 +895,7 @@ export default function UaeLanding() {
           className="pointer-events-none absolute right-0 bottom-0 w-[48%] h-[55%]"
           style={{
             background:
-              'linear-gradient(160deg, transparent 20%, rgba(47,175,74,0.35) 55%, rgba(58,200,90,0.55) 100%)',
+              'linear-gradient(160deg, transparent 20%, rgba(20,150,209,0.35) 55%, rgba(58,200,90,0.55) 100%)',
             clipPath: 'polygon(18% 100%, 100% 35%, 100% 100%)',
           }}
           aria-hidden
@@ -909,7 +914,7 @@ export default function UaeLanding() {
               href="/contact-us"
               className="inline-flex w-fit items-center gap-2.5 px-6 py-3 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-90"
               style={{
-                background: `linear-gradient(90deg, ${HERO_GREEN} 0%, #3bc45a 60%, #35b8d8 100%)`,
+                background: `linear-gradient(90deg, ${HERO_GREEN} 0%, #3B3D99 60%, #35b8d8 100%)`,
               }}
             >
               <Calendar className="w-4 h-4" strokeWidth={2.2} />
