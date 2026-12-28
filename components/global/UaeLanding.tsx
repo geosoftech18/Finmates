@@ -20,7 +20,6 @@ import {
   BarChart3,
   CalendarDays,
   Package,
-  Factory,
   Percent,
   Receipt,
   ClipboardCheck,
@@ -32,6 +31,8 @@ import GlobalEnquiryForm from '@/components/global/GlobalEnquiryForm'
 import GlobalServicesSection from '@/components/global/GlobalServicesSection'
 import IndustriesFeaturedSection from '@/components/global/IndustriesFeaturedSection'
 import GlobalLeadershipSection from '@/components/global/GlobalLeadershipSection'
+import GlobalPackagesSection from '@/components/global/GlobalPackagesSection'
+import GlobalTechnologySection from '@/components/global/GlobalTechnologySection'
 import { FM_BLUE, FM_GREY, FM_INDIGO, FM_NAVY, FM_NAVY_MID } from '@/components/global/theme'
 import { uaeFaqs } from '@/lib/global-faqs'
 
@@ -43,7 +44,7 @@ const trustItems = [
   { label: 'CA-led review', icon: Users },
   { label: 'Dedicated team', icon: Layers },
   { label: 'Monthly MIS', icon: BarChart3 },
-  { label: '16+ years of FinMates finance expertise', icon: CalendarDays },
+  { label: 'Led by CAs with 16+ years of professional experience', icon: CalendarDays },
 ]
 
 const heroOps = ['Bookkeeping', 'VAT Support', 'Corporate Tax', 'Monthly MIS']
@@ -160,43 +161,44 @@ const startSteps = [
 
 const featuredIndustries = [
   {
-    name: 'Real estate & construction',
-    line: 'Project-wise accounting and escrow tracking.',
-    image: '/global/industry-real-estate.jpg',
-    icon: Building2,
-  },
-  {
-    name: 'Trading & distribution',
-    line: 'Inventory costing and supplier reconciliations.',
-    image: '/global/industry-trading.jpg',
-    icon: Package,
-  },
-  {
-    name: 'E-commerce & retail',
-    line: 'Channel margins, returns and cash timing.',
+    name: 'Media & Entertainment',
+    line: 'Production accounting and project profitability.',
     image: '/global/industry-ecommerce.jpg',
     icon: Layers,
   },
   {
-    name: 'Manufacturing',
-    line: 'COGS, inventory and production cost visibility.',
+    name: 'Sports & Entertainment',
+    line: 'Franchise budgeting and financial management.',
+    image: '/global/why-global-building.jpg',
+    icon: BarChart3,
+  },
+  {
+    name: 'Real Estate & Construction',
+    line: 'Project costing and working capital.',
+    image: '/global/industry-real-estate.jpg',
+    icon: Building2,
+  },
+  {
+    name: 'Education',
+    line: 'Multi-location accounting and fee reconciliation.',
     image: '/global/industry-manufacturing.jpg',
-    icon: Factory,
+    icon: BookOpen,
+  },
+  {
+    name: 'Hospitality',
+    line: 'Revenue controls and operational profitability.',
+    image: '/global/enquiry-desk.jpg',
+    icon: Briefcase,
+  },
+  {
+    name: 'Trading & Distribution',
+    line: 'Inventory and cash flow management.',
+    image: '/global/industry-trading.jpg',
+    icon: Package,
   },
 ]
 
-const industries = [
-  ...featuredIndustries.map(({ name, line }) => ({ name, line })),
-  { name: 'Hospitality & F&B', line: 'Outlet P&L, cost control and seasonal cash.' },
-  { name: 'Logistics & freight forwarding', line: 'Working capital cycles and vendor credit terms.' },
-  { name: 'Professional services', line: 'Utilisation, retainers and project profitability.' },
-  { name: 'Healthcare & clinics', line: 'Receivables, compliance costs and clinic reporting.' },
-  { name: 'Technology start-ups', line: 'Revenue recognition and subscription metrics.' },
-  {
-    name: 'General contracting & facilities management',
-    line: 'Project costing, retention and vendor payment cycles.',
-  },
-]
+const industries = featuredIndustries.map(({ name, line }) => ({ name, line }))
 
 const plans = [
   {
@@ -217,7 +219,7 @@ const plans = [
 ]
 
 const whyUs = [
-  '16+ years of FinMates finance experience behind every engagement.',
+  'Led by Chartered Accountants with over 16 years of professional experience in finance, accounting and business advisory.',
   'CA-led quality control, not just data entry.',
   'Built for compliance: books designed around VAT, corporate tax and audit needs.',
   'Confidential by design: NDAs, role-based access, secure file exchange.',
@@ -508,6 +510,9 @@ export default function UaeLanding() {
           <GlobalServicesSection services={services} />
         </div>
       </section>
+
+      <GlobalPackagesSection />
+      <GlobalTechnologySection />
 
       <section
         className="relative overflow-hidden py-14 lg:py-16"
@@ -865,7 +870,7 @@ export default function UaeLanding() {
               FinMates Global
             </a>{' '}
             or{' '}
-            <a href="/contact-us" className="text-[#7dd3c0] underline underline-offset-2">
+            <a href="/global#enquiry" className="text-[#7dd3c0] underline underline-offset-2">
               Contact Us
             </a>
             .
@@ -911,14 +916,14 @@ export default function UaeLanding() {
               business day.
             </p>
             <a
-              href="/contact-us"
+              href="#enquiry"
               className="inline-flex w-fit items-center gap-2.5 px-6 py-3 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-90"
               style={{
                 background: `linear-gradient(90deg, ${HERO_GREEN} 0%, #3B3D99 60%, #35b8d8 100%)`,
               }}
             >
               <Calendar className="w-4 h-4" strokeWidth={2.2} />
-              Book a 30-minute call
+              Request a 30-minute Call
               <ArrowRight className="w-4 h-4" />
             </a>
 

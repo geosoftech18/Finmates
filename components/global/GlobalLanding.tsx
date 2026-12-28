@@ -31,7 +31,6 @@ import {
   Share2,
   Building2,
   Package,
-  Factory,
   MapPin,
   Globe2,
   FilePenLine,
@@ -47,6 +46,8 @@ import TeamRolesCarousel from '@/components/global/TeamRolesCarousel'
 import ProcessSteps from '@/components/global/ProcessSteps'
 import IndustriesFeaturedSection from '@/components/global/IndustriesFeaturedSection'
 import GlobalLeadershipSection from '@/components/global/GlobalLeadershipSection'
+import GlobalPackagesSection from '@/components/global/GlobalPackagesSection'
+import GlobalTechnologySection from '@/components/global/GlobalTechnologySection'
 import { FM_BLUE, FM_GREY, FM_INDIGO, FM_NAVY, FM_NAVY_MID } from '@/components/global/theme'
 import { globalFaqs } from '@/lib/global-faqs'
 
@@ -54,7 +55,7 @@ const HERO_GREEN = FM_BLUE
 const HERO_NAVY = FM_INDIGO
 
 const trustItems = [
-  { bold: '16+', rest: 'Years of Finance Experience', icon: CalendarDays },
+  { bold: '16+', rest: 'Years of CA professional experience', icon: CalendarDays },
   { bold: 'CA-led', rest: 'Team', icon: Users },
   { bold: 'Dedicated', rest: 'Team Model', icon: Layers },
   { bold: 'Confidential', rest: 'by Design', icon: Lock },
@@ -203,39 +204,44 @@ const steps = [
 
 const featuredIndustries = [
   {
-    name: 'Real estate & construction',
-    line: 'Project-wise accounting and escrow tracking.',
-    image: '/global/industry-real-estate.jpg',
-    icon: Building2,
-  },
-  {
-    name: 'Trading & distribution',
-    line: 'Inventory costing and supplier reconciliations.',
-    image: '/global/industry-trading.jpg',
-    icon: Package,
-  },
-  {
-    name: 'E-commerce & retail',
-    line: 'Channel margins, returns and cash timing.',
+    name: 'Media & Entertainment',
+    line: 'Production accounting and project profitability.',
     image: '/global/industry-ecommerce.jpg',
     icon: Layers,
   },
   {
-    name: 'Manufacturing',
-    line: 'COGS, inventory and production cost visibility.',
+    name: 'Sports & Entertainment',
+    line: 'Franchise budgeting and financial management.',
+    image: '/global/why-global-building.jpg',
+    icon: Target,
+  },
+  {
+    name: 'Real Estate & Construction',
+    line: 'Project costing and working capital.',
+    image: '/global/industry-real-estate.jpg',
+    icon: Building2,
+  },
+  {
+    name: 'Education',
+    line: 'Multi-location accounting and fee reconciliation.',
     image: '/global/industry-manufacturing.jpg',
-    icon: Factory,
+    icon: BookOpen,
+  },
+  {
+    name: 'Hospitality',
+    line: 'Revenue controls and operational profitability.',
+    image: '/global/enquiry-desk.jpg',
+    icon: Briefcase,
+  },
+  {
+    name: 'Trading & Distribution',
+    line: 'Inventory and cash flow management.',
+    image: '/global/industry-trading.jpg',
+    icon: Package,
   },
 ]
 
-const industries = [
-  ...featuredIndustries.map(({ name, line }) => ({ name, line })),
-  { name: 'Professional services & consultancies', line: 'Utilisation, retainers and project profitability.' },
-  { name: 'Hospitality & F&B', line: 'Outlet P&L, cost control and seasonal cash.' },
-  { name: 'Logistics & freight', line: 'Working capital cycles and vendor credit terms.' },
-  { name: 'Healthcare', line: 'Receivables, compliance costs and clinic reporting.' },
-  { name: 'Technology & SaaS', line: 'Revenue recognition and subscription metrics.' },
-]
+const industries = featuredIndustries.map(({ name, line }) => ({ name, line }))
 
 const markets = [
   {
@@ -246,32 +252,26 @@ const markets = [
     image: '/global/market-uae.jpg',
   },
   {
-    name: 'Wider GCC',
-    status: 'Coming Soon' as const,
-    icon: Globe2,
-    image: '/global/market-gcc.jpg',
-  },
-  {
     name: 'United Kingdom',
-    status: 'Coming Soon' as const,
+    href: '/global#enquiry',
     icon: Globe2,
     image: '/global/market-uk.jpg',
   },
   {
     name: 'United States',
-    status: 'Coming Soon' as const,
+    href: '/global#enquiry',
     icon: Globe2,
     image: '/global/market-us.jpg',
   },
   {
-    name: 'Singapore',
-    status: 'Coming Soon' as const,
+    name: 'Canada',
+    href: '/global#enquiry',
     icon: Globe2,
-    image: '/global/market-singapore.jpg',
+    image: '/global/why-global-building.jpg',
   },
   {
     name: 'Australia',
-    status: 'Coming Soon' as const,
+    href: '/global#enquiry',
     icon: Globe2,
     image: '/global/market-australia.jpg',
   },
@@ -281,7 +281,7 @@ type MarketItem = (typeof markets)[number]
 
 function MarketCard({ market }: { market: MarketItem }) {
   const Icon = market.icon
-  const isLive = market.status === 'Live'
+  const isLive = 'status' in market && market.status === 'Live'
   const card = (
     <div
       className="group relative overflow-hidden rounded-xl h-[160px] sm:h-[180px] shadow-md"
@@ -305,17 +305,15 @@ function MarketCard({ market }: { market: MarketItem }) {
         }}
       />
 
-      <div className="absolute top-2.5 right-2.5 z-10">
-        <span
-          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide backdrop-blur-sm ${
-            isLive ? 'text-white' : 'text-white'
-          }`}
-          style={{
-            backgroundColor: isLive ? HERO_GREEN : 'rgba(0,0,0,0.45)',
-            boxShadow: isLive ? '0 0 14px rgba(20,150,209,0.4)' : undefined,
-          }}
-        >
-          {isLive && (
+      {isLive && (
+        <div className="absolute top-2.5 right-2.5 z-10">
+          <span
+            className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide backdrop-blur-sm text-white"
+            style={{
+              backgroundColor: HERO_GREEN,
+              boxShadow: '0 0 14px rgba(20,150,209,0.4)',
+            }}
+          >
             <span className="relative flex h-1.5 w-1.5">
               <span
                 className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
@@ -326,10 +324,10 @@ function MarketCard({ market }: { market: MarketItem }) {
                 style={{ backgroundColor: '#ffffff' }}
               />
             </span>
-          )}
-          {market.status}
-        </span>
-      </div>
+            Live
+          </span>
+        </div>
+      )}
 
       <div className="absolute inset-x-0 bottom-0 p-3 text-white z-10">
         <Icon className="w-4 h-4 mb-1.5 text-white/90" strokeWidth={1.75} />
@@ -343,7 +341,7 @@ function MarketCard({ market }: { market: MarketItem }) {
     </div>
   )
 
-  if (isLive && 'href' in market && market.href) {
+  if ('href' in market && market.href) {
     return (
       <a href={market.href} className="block">
         {card}
@@ -438,8 +436,8 @@ const confidentiality = [
 
 const whyUs = [
   {
-    title: 'Backed by 16+ years of FinMates',
-    body: 'The same founders and CA-led team behind our CFO, F&A and tax practices.',
+    title: 'Led by experienced Chartered Accountants',
+    body: 'Led by Chartered Accountants with over 16 years of professional experience in finance, accounting and business advisory.',
     icon: CalendarDays,
   },
   {
@@ -529,9 +527,9 @@ export default function GlobalLanding() {
                 className="text-[1.55rem] sm:text-[2.1rem] lg:text-[3.45rem] font-extrabold leading-[1.15] tracking-tight mb-3 lg:mb-4"
                 style={{ color: HERO_NAVY }}
               >
-                Your Global Finance Team{' '}
+                Your Finance Team{' '}
                 <span className="whitespace-nowrap" style={{ color: HERO_GREEN }}>
-                  in India.
+                  Beyond Borders.
                 </span>
               </h1>
               <p
@@ -826,10 +824,10 @@ export default function GlobalLanding() {
           </div>
 
           <GlobalServicesSection services={services} />
-
-        
         </div>
       </section>
+
+      <GlobalTechnologySection />
 
       {/* Dedicated team — compact dark band with portrait cards */}
       <section
@@ -955,7 +953,7 @@ export default function GlobalLanding() {
                 Flexible engagement options, from a dedicated team to project-based support.
               </p>
               <a
-                href="#enquiry"
+                href="#compare-models"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-semibold bg-white hover:bg-slate-50 transition-colors"
                 style={{ color: HERO_GREEN, border: `1.5px solid ${HERO_GREEN}` }}
               >
@@ -1000,6 +998,8 @@ export default function GlobalLanding() {
           </div>
         </div>
       </section>
+
+      <GlobalPackagesSection />
 
       {/* Process */}
       <section className="py-10 lg:py-10 bg-white">
@@ -1211,7 +1211,7 @@ export default function GlobalLanding() {
               </h2>
               <p className="text-sm leading-relaxed mb-5" style={{ color: '#556274' }}>
                 United Arab Emirates is live — accounting, VAT and corporate tax support for mainland
-                and free-zone companies. More markets are on the way.
+                and free-zone companies. We also support businesses in the UK, USA, Canada and Australia.
               </p>
               <a
                 href="/global/uae"
@@ -1275,14 +1275,14 @@ export default function GlobalLanding() {
               Tell us about your business and we will respond within one business day.
             </p>
             <a
-              href="/contact-us"
+              href="#enquiry"
               className="inline-flex w-fit items-center gap-2.5 px-6 py-3 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-90"
               style={{
                 background: `linear-gradient(90deg, ${HERO_GREEN} 0%, #3B3D99 60%, #35b8d8 100%)`,
               }}
             >
               <Calendar className="w-4 h-4" strokeWidth={2.2} />
-              Book a 30-minute call
+              Request a 30-minute Call
               <ArrowRight className="w-4 h-4" />
             </a>
 

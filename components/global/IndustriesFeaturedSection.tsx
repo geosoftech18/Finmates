@@ -172,7 +172,11 @@ export default function IndustriesFeaturedSection({
           </div>
         </div>
 
-        <div className="hidden sm:flex items-stretch gap-2 sm:gap-2.5">
+        <div
+          className={`hidden sm:grid items-stretch gap-2.5 ${
+            items.length > 4 ? 'sm:grid-cols-3' : 'sm:grid-cols-4'
+          }`}
+        >
           {items.map((item) => (
             <IndustryCard key={item.name} item={item} />
           ))}

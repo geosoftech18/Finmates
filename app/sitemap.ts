@@ -38,6 +38,9 @@ const staticRoutes: StaticRoute[] = [
   { path: '/city/indore', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/global', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/global/uae', changeFrequency: 'weekly', priority: 0.9 },
+  { path: '/global/privacy', changeFrequency: 'yearly', priority: 0.4 },
+  { path: '/global/terms', changeFrequency: 'yearly', priority: 0.3 },
+  { path: '/global/disclaimer', changeFrequency: 'yearly', priority: 0.3 },
 ]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

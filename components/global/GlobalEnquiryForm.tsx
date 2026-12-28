@@ -321,7 +321,7 @@ export default function GlobalEnquiryForm({
           />
           <label htmlFor="consent" className="text-xs text-slate-500 leading-relaxed">
             I agree to the{' '}
-            <a href="/contact-us" className="text-[#008bd0] font-medium hover:underline">
+            <a href="/global/privacy" className="text-[#1496D1] font-medium hover:underline">
               Privacy Policy
             </a>{' '}
             and consent to be contacted by FinMates Global regarding my enquiry.
@@ -344,10 +344,10 @@ export default function GlobalEnquiryForm({
           </button>
           {showSecondaryCta ? (
             <a
-              href="/contact-us"
+              href="#enquiry"
               className="inline-flex w-full items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold border border-slate-200 text-slate-700 hover:border-[#1496D1] hover:text-[#1496D1] transition-colors"
             >
-              Book a 30-minute call
+              Request a 30-minute Call
             </a>
           ) : null}
         </div>

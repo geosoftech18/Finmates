@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import GlobalHeader from '@/components/global/GlobalHeader'
-import Footer from '@/components/footer'
+import GlobalFooter from '@/components/global/GlobalFooter'
 import MagnetIcon from '@/components/MagneticCursor'
 import JsonLd from '@/components/seo/JsonLd'
 import UaeLanding from '@/components/global/UaeLanding'
@@ -65,7 +65,7 @@ export default function GlobalUaePage() {
         <GlobalHeader />
         <main>
           <UaeLanding />
-          <Footer />
+          <GlobalFooter />
         </main>
       </div>
     </>

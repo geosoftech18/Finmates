@@ -22,7 +22,7 @@ export const globalFaqs = [
   {
     question: 'Which accounting software do you work on?',
     answer:
-      'We work on the software you already use. If you have none, we will help you choose and set one up.',
+      'We work with QuickBooks Online, Xero, Zoho Books, Sage, Odoo, TallyPrime, Microsoft Excel and Power BI, and can also work on the software you already use.',
   },
   {
     question: 'Can you work in my time zone?',
@@ -70,7 +70,7 @@ export const uaeFaqs = [
   {
     question: 'Can you work on our existing software?',
     answer:
-      'Yes, on the software you already use. We can also migrate you to a cloud system.',
+      'Yes. We work with QuickBooks Online, Xero, Zoho Books, Sage, Odoo, TallyPrime, Microsoft Excel and Power BI, and can migrate you to a cloud system if needed.',
   },
   {
     question: 'Do you provide audit services?',

@@ -21,6 +21,8 @@ const SECTION_IDS = [
   'countries',
   'why-finmates',
   'leadership',
+  'compare-models',
+  'technology',
   'enquiry',
 ]
 
@@ -109,7 +111,7 @@ export default function GlobalHeader() {
     if (!hash) return href
 
     // Keep visitors on the UAE page for sections that exist there
-    if (isUae && ['services', 'industries', 'leadership', 'enquiry'].includes(hash)) {
+    if (isUae && ['services', 'industries', 'leadership', 'enquiry', 'compare-models', 'technology'].includes(hash)) {
       return `/global/uae#${hash}`
     }
     return href
@@ -183,9 +185,10 @@ export default function GlobalHeader() {
       <div className="mx-auto max-w-[90rem] px-4 md:px-10 py-2.5 lg:py-3 flex items-center justify-between gap-4">
         <a href="/global" className="shrink-0" aria-label="FinMates Global home">
           <img
-            src="/global/finmates-global-logo.jpg"
+            src="/global/finmates-global-logo.png"
             alt="FinMates Global — Your Finance Team Beyond Borders"
             className="h-12 sm:h-14 lg:h-[4.75rem] w-auto object-contain"
+            style={{ imageRendering: 'auto' }}
           />
         </a>
 

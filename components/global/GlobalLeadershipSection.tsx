@@ -77,7 +77,7 @@ export default function GlobalLeadershipSection({
                 border: '1px solid rgba(16,36,62,0.06)',
               }}
             >
-              <div className="relative sm:w-[42%] min-h-[240px] sm:min-h-full shrink-0 bg-slate-100">
+              <div className="relative sm:w-[42%] min-h-[320px] sm:min-h-full shrink-0 bg-slate-100">
                 <img
                   src={person.image}
                   alt={person.name}
