@@ -44,7 +44,7 @@ const trustItems = [
   { label: 'CA-led review', icon: Users },
   { label: 'Dedicated team', icon: Layers },
   { label: 'Monthly MIS', icon: BarChart3 },
-  { label: 'Led by CAs with 16+ years of professional experience', icon: CalendarDays },
+  { label: '40+ years of combined founder experience', icon: CalendarDays },
 ]
 
 const heroOps = ['Bookkeeping', 'VAT Support', 'Corporate Tax', 'Monthly MIS']
@@ -219,7 +219,7 @@ const plans = [
 ]
 
 const whyUs = [
-  'Led by Chartered Accountants with over 16 years of professional experience in finance, accounting and business advisory.',
+  'Led by Chartered Accountants with over 40 years of combined founder experience in finance, accounting and business advisory.',
   'CA-led quality control, not just data entry.',
   'Built for compliance: books designed around VAT, corporate tax and audit needs.',
   'Confidential by design: NDAs, role-based access, secure file exchange.',

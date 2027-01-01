@@ -41,10 +41,11 @@ interface HomeBlog {
 const slides = [
   {
     id: 1,
-    title: "Strategic Financial Solutions with FinMates CFO Service",
-    subtitle: "Empowering Businesses Through Virtual and onsite CFO Services and Beyond",
+    title: "Strategic Financial Solutions with FinMates CFO Advisory",
+    subtitle: "Empowering Businesses Through Virtual and Onsite CFO Advisory and Beyond",
     buttonText: "Discover More",
-    image: "/images/slide1.png",
+    image: "/slider/CFO%20Advisory.png",
+    mobileImage: "/mobile-slider/cfo-advisory.png",
     link: "/services/cfo-services",
   },
   {
@@ -52,15 +53,17 @@ const slides = [
     title: "Our Comprehensive Financial and Accounting Solutions",
     subtitle: "Driving Excellence in Accounting, Taxation, and More",
     buttonText: "Get Started Today",
-    image: "/images/slide2.png",
+    image: "/slider/Tax%20%26%20Regulatory.png",
+    mobileImage: "/slider/transaction-advisory.png",
     link: "/services",
   },
   {
     id: 3,
-    title: "Elevate Your Financial Game with FinMates SME IPO Readiness Service",
+    title: "Elevate Your Financial Game with FinMates IPO Readiness",
     subtitle: "Comprehensive Solutions for Today's Dynamic Business Landscape",
     buttonText: "Learn More",
-    image: "/images/slide3.png",
+    image: "/slider/IPO%20Readiness1.png",
+    mobileImage: "/mobile-slider/IPO-radiness.png",
     link: "/services/SME-IPO",
   },
   {
@@ -68,10 +71,34 @@ const slides = [
     title: "Transformative Accounting Services by FinMates",
     subtitle: "From Automation to IPO Guidance, We've Got You Covered",
     buttonText: "Learn More",
-    image: "/images/slide4.png",
+    image: "/slider/Accounting%20%26%20Compliance.png",
     link: "/services/F&A-outsourcing",
+    mobileImage: "/mobile-slider/accounting&complainces.png",
   },
+  {
+    id: 5,
+    title: "Your Finance Team Beyond Borders",
+    subtitle: "FinMates Global is the international finance and accounting outsourcing division of FinMate Business Solutions Pvt. Ltd., India. Choose a dedicated accountant, a managed finance team or Virtual CFO support based on how you want to run your finance function.",
+    buttonText: "Explore FinMates Global →",
+    image: "/slider/Global.png",
+    mobileImage: "/mobile-slider/global.png",
+    link: "/global",
+  },
+  
 ]
+
+const renderSlideTitle = (title: string) => {
+  const marker = "FinMates"
+  const index = title.indexOf(marker)
+  if (index === -1) return title
+  return (
+    <>
+      {title.slice(0, index)}
+      <span className="text-[#008bd0]">{marker}</span>
+      {title.slice(index + marker.length)}
+    </>
+  )
+}
 
 export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0)
@@ -157,31 +184,6 @@ export default function Home() {
     setCurrentSlide(index)
   }
 
-  useEffect(() => {
-    const boxes = document.querySelectorAll<HTMLElement>(".value-box");
-
-    let lastScrollY = window.scrollY;
-
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      const diff = currentScrollY - lastScrollY;
-      const skew = Math.min(Math.max(diff * 0.2, -10), 10); // smooth tilt
-
-      boxes.forEach((box) => {
-        box.style.transform = `skewY(${skew}deg)`;
-        box.style.transition = "transform 0.2s ease-out";
-      });
-
-      lastScrollY = currentScrollY;
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
   // Auto-scroll for services section
   useEffect(() => {
     if (isAutoScrollPaused) return // Don't auto-scroll when paused
@@ -195,8 +197,8 @@ export default function Home() {
   const services = [
     {
       id: 1,
-      title: "CFO Services",
-      subtitle: "Strategic Financial Leadership On-site & Virtually",
+      title: "CFO Advisory",
+      subtitle: "Review cash flow and budgets with a Virtual CFO.",
       description:
         "Tap into seasoned CFO wisdom. Steer your ship with confidence. On-site or virtual, we'll sharpen your cash management, boost profits, and chart a course for lasting expansion.",
       illustration: "/services/CFO_Services.jpg?height=200&width=200",
@@ -204,7 +206,7 @@ export default function Home() {
     },
     {
       id: 2,
-      title: "F&A Outsourcing",
+      title: "Global Outsourcing",
       subtitle: "Efficient Finance and Accounting Solutions",
       description:
         "Revamp your financial machinery. Accounts Payable? Collections? Month-end closes? We handle it all.",
@@ -213,8 +215,8 @@ export default function Home() {
     },
     {
       id: 3,
-      title: "Direct tax and regulatory services",
-      subtitle: "Expert Guidance for Complex Financial Transactions",
+      title: "Tax & Regulatory",
+      subtitle: "Manage direct tax, GST and corporate compliance.",
       description:
         "Confused by taxes or mergers? Let FinMates be your guide. Navigate the maze of direct and indirect taxes. Secure triumphs in a fluid financial arena.",
       illustration: "/services/tax.png?height=200&width=200",
@@ -222,28 +224,28 @@ export default function Home() {
     },
     {
       id: 4,
-      title: "Pitch Deck & Fundraising",
+      title: "Accounting & Compliance",
       subtitle: "Strategic Financial Services",
       description:
-        "Need funding? We craft pitch decks that resonate. Financial models that impress. From debt to deals, we streamline the process. Optimized results, guaranteed.",
+        "Keep accounts up to date, reconcile balances, process payroll and track filing deadlines.",
       illustration: "/services/Office_of_CFO.jpg?height=200&width=200",
       link:"services/M&A-Advisory"
     },
     {
       id: 5,
-      title: "SME IPO readness support",
+      title: "IPO Readiness",
       subtitle: "Guidance for Going Public",
       description:
-        "Ready to go public? FinMates smoothes the path. Navigate the IPO landscape with assurance. Your next ascent starts here.",
+        "Review financial records, reporting processes, governance and internal controls before listing.",
       illustration: "/services/SME_IPO_Listing.jpg?height=200&width=200",
       link:"services/SME-IPO"
     },
     {
       id: 6,
-      title: "Annual Report Preparation",
+      title: "Transaction Advisory",
       subtitle: "Comprehensive Financial Reporting",
       description:
-        "Annual reports that shine. Compliance assured. Stunning visuals. Let's make an impression.",
+        "Prepare financial models, assess funding options and support due diligence for acquisitions.",
         illustration: "/services/F&A.png?height=200&width=200",
       link:"services/annual-report-preparation"
     },
@@ -369,12 +371,12 @@ export default function Home() {
       name: "Pinkesh Jain",
       position: "Founder & CFO Lead",
       image: "/team/pinkesh jain.png?height=200&width=300",
-      bio: "Seasoned professional with over 16 years of corporate experience in financial solutions and strategic business development.",
+      bio: "Seasoned professional with over 20 years of corporate experience in financial solutions and strategic business development.",
       expertise: ["Financial Strategy", "Corporate Finance", "Business Development", "IPO Management"],
       contact: {
         linkedin: "#",
         email: "pinkesh@finmates.com",
-        phone: "+91-XXXXXXXXXX",
+        phone: "+919833943176",
       },
     },
     {
@@ -509,9 +511,9 @@ export default function Home() {
         "FinMates helps businesses achieve cost savings through strategic financial planning, process optimization, and identifying areas for operational efficiency. Our CFO services provide expert guidance on budget management, expense reduction strategies, and financial restructuring to maximize your bottom line.",
     },
     {
-      question: "Why choose FinMates for CFO Services?",
+      question: "Why choose FinMates for CFO Advisory?",
       answer:
-        "FinMates offers both virtual and on-site CFO services with over 16 years of experience. Our seasoned professionals provide strategic financial leadership, cash flow optimization, and growth strategies tailored to your business needs, ensuring you get expert guidance without the full-time executive cost.",
+        "FinMates offers both virtual and on-site CFO services with over 40 years of combined founder experience. Our seasoned professionals provide strategic financial leadership, cash flow optimization, and growth strategies tailored to your business needs, ensuring you get expert guidance without the full-time executive cost.",
     },
     {
       question: "What industries does FinMates specialize in?",
@@ -539,11 +541,11 @@ export default function Home() {
 
 
       {/* Hero Slider Section */}
-      <div className="relative min-h-screen overflow-hidden">
+      <div className="relative overflow-hidden">
         {/* Mobile Layout - Image at top, content below */}
-        <div className="md:hidden mt-22">
+        <div className="mt-36 md:hidden">
           {/* Image Section */}
-          <div className="relative h-80 px-4 pt-4">
+          <div className="relative mx-4 mt-4 aspect-[1265/1200] overflow-hidden rounded-4xl">
             {slides.map((slide, index) => (
               <div
                 key={slide.id}
@@ -552,9 +554,9 @@ export default function Home() {
                 }`}
               >
                 <img
-                  src={slide.image || "/placeholder.svg"}
-                  alt="Professional businessman"
-                  className="w-full h-full object-cover rounded-4xl"
+                  src={slide.mobileImage  || "/placeholder.svg"}
+                  alt={slide.title}
+                  className="h-full w-full object-cover object-center"
                 />
               </div>
             ))}
@@ -567,23 +569,7 @@ export default function Home() {
               <div className="transition-all duration-500">
                 {/* Main Heading */}
                 <h1 className="text-2xl sm:text-3xl font-bold leading-tight mb-4" style={{ color: "#002244" }}>
-                  {slides[currentSlide].title.includes("FinMates CFO") ? (
-                    <>
-                      Strategic Financial Solutions with <span className="text-[#008bd0]">FinMates CFO</span> Service
-                    </>
-                  ) : slides[currentSlide].title.includes("SME") ? (
-                    <>
-                      Expert IPO Readiness with <span className="text-[#008bd0]">FinMates SME</span> Service
-                    </>
-                  ) : slides[currentSlide].title.includes("Advisory") ? ( 
-                    <>
-                      Transform Your Business with <span className="text-[#008bd0]">FinMates Advisory</span>
-                    </>
-                  ):(
-                    <>
-                    Transformative Accounting Services <span className="text-[#008bd0]"> by FinMates</span>
-                    </>
-                  )}
+                  {renderSlideTitle(slides[currentSlide].title)}
                 </h1>
 
                 {/* Subtitle */}
@@ -600,25 +586,36 @@ export default function Home() {
                   {slides[currentSlide].buttonText}
                 </Button>
               </div>
+              <div className="mt-5 flex justify-center space-x-2">
+                {slides.map((_, index) => (
+                  <button
+                    key={index}
+                    onClick={() => goToSlide(index)}
+                    className={`h-2 w-2 rounded-full transition-all duration-300 ${
+                      index === currentSlide ? "w-4 bg-[#008bd0]" : "bg-black bg-opacity-50"
+                    }`}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </div>
 
         {/* Desktop/Tablet Layout - Original design */}
-        <div className="hidden md:block relative h-screen">
+        <div className="relative hidden h-[min(100svh,calc(6rem+100vw*600/1265))] overflow-hidden bg-[#f3f6f8] md:block max-lg:h-[min(100svh,calc(8.5rem+100vw*600/1265))]">
           {/* Background Images with transition */}
           <div className="absolute inset-0">
             {slides.map((slide, index) => (
               <div
                 key={slide.id}
-                className={`absolute inset-0 transition-opacity duration-1000 ${
+                className={`absolute inset-x-0 bottom-0 top-24 transition-opacity duration-1000 max-lg:top-[8.5rem] ${
                   index === currentSlide ? "opacity-100" : "opacity-0"
                 }`}
               >
                 <img
                   src={slide.image || "/placeholder.svg"}
-                  alt="Professional businessman"
-                  className="w-full h-full object-cover"
+                  alt={slide.title}
+                  className="h-full w-full object-contain object-right"
                 />
               </div>
             ))}
@@ -628,11 +625,11 @@ export default function Home() {
           <div className="relative h-full flex items-center">
             {/* White curved background - desktop/tablet only */}
             <div 
-              className="absolute left-0 top-0 h-full md:w-3/5"
+              className="absolute left-0 top-0 h-full w-[55%]"
               style={{
                 background: 'white',
                 borderTopRightRadius: '0',
-                borderBottomRightRadius: '20rem',
+                borderBottomRightRadius: 'min(20rem, 36vh)',
                 borderTopLeftRadius: '0',
                 borderBottomLeftRadius: '0'
               }}
@@ -642,32 +639,16 @@ export default function Home() {
             <div className="relative w-full max-w-7xl mx-auto">
               <div className="relative">
                 {/* Main Content with transitions */}
-                <div className="relative z-10 md:pl-20 md:pr-8 py-16 max-w-2xl">
+                <div className="relative z-10 w-[min(40rem,calc(44vw-1rem))] py-10 pl-14 pr-4 md:pl-16 lg:py-14 lg:pl-20">
                   {/* Dynamic Content */}
                   <div className="transition-all duration-500 text-left">
                     {/* Main Heading */}
-                    <h1 className="text-5xl font-bold leading-tight mb-6" style={{ color: "#002244" }}>
-                      {slides[currentSlide].title.includes("FinMates CFO") ? (
-                        <>
-                          Strategic Financial Solutions with <span className="text-[#008bd0]">FinMates CFO</span> Service
-                        </>
-                      ) : slides[currentSlide].title.includes("SME") ? (
-                        <>
-                          Expert IPO Readiness with <span className="text-[#008bd0]">FinMates SME</span> Service
-                        </>
-                      ) : slides[currentSlide].title.includes("Advisory") ? ( 
-                        <>
-                          Transform Your Business with <span className="text-[#008bd0]">FinMates Advisory</span>
-                        </>
-                      ):(
-                        <>
-                        Transformative Accounting Services <span className="text-[#008bd0]"> by FinMates</span>
-                        </>
-                      )}
+                    <h1 className="mb-5 text-4xl font-bold leading-tight lg:mb-6 lg:text-5xl" style={{ color: "#002244" }}>
+                      {renderSlideTitle(slides[currentSlide].title)}
                     </h1>
 
                     {/* Subtitle */}
-                    <p className="text-xl mb-8 leading-relaxed" style={{ color: "#333333" }}>
+                    <p className="mb-6 text-lg leading-relaxed lg:mb-8 lg:text-xl" style={{ color: "#333333" }}>
                       {slides[currentSlide].subtitle}
                     </p>
 
@@ -684,34 +665,22 @@ export default function Home() {
               </div>
             </div>
           </div>
+
+          {/* Left Side Navigation Dots with click handlers (desktop only) */}
+          <div className="absolute left-3 top-1/2 z-20 flex -translate-y-1/2 flex-col space-y-2 xl:left-16">
+            {slides.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => goToSlide(index)}
+                className={`w-2 rounded-full transition-all duration-300 ${
+                  index === currentSlide ? "h-8 bg-gray-600" : "h-2 bg-gray-600 hover:bg-gray-500"
+                }`}
+                style={index === currentSlide ? { backgroundColor: "" } : {}}
+              />
+            ))}
+          </div>
         </div>
 
-        {/* Mobile Navigation Dots - Bottom Center */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-2 md:hidden">
-          {slides.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => goToSlide(index)}
-              className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                index === currentSlide ? "bg-[#008bd0] w-4" : "bg-black bg-opacity-50"
-              }`}
-            />
-          ))}
-        </div>
-
-        {/* Left Side Navigation Dots with click handlers (desktop only) */}
-        <div className="hidden md:flex absolute left-24 top-1/2 transform -translate-y-1/2 flex-col space-y-2 pl-4">
-          {slides.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => goToSlide(index)}
-              className={`w-2 rounded-full transition-all duration-300 ${
-                index === currentSlide ? "h-8 bg-gray-600" : "h-2 bg-gray-600 hover:bg-gray-500"
-              }`}
-              style={index === currentSlide ? { backgroundColor: "" } : {}}
-            />
-          ))}
-        </div>
       </div>
 
       {/* About Us Section */}
@@ -730,7 +699,7 @@ export default function Home() {
                 {/* Experience Badge - Hidden on Mobile */}
                 <div className="absolute -bottom-4 md:-bottom-8 -right-4 md:-right-8 z-10 hidden md:block">
                   <div
-                    className="px-6 py-6 md:px-10 md:py-10 shadow-xl cursor-pointer transition-transform hover:scale-105"
+                    className="px-6 py-6 md:px-5 md:py-5 shadow-xl cursor-pointer transition-transform hover:scale-105"
                     style={{ 
                       backgroundColor: "rgb(37 99 235)",
                       borderBottomRightRadius: "4rem"
@@ -741,12 +710,13 @@ export default function Home() {
                     <div className="text-center">
                       <div className="text-4xl md:text-6xl font-bold text-white">
                         {startCountup ? (
-                          <CountUp end={16} duration={2.5} delay={0} />
+                          <CountUp end={40} duration={2.5} delay={0} />
                         ) : (
-                          "16"
-                        )}
+                          "40"
+                        )}+
                       </div>
                       <div className="text-lg md:text-2xl text-white font-medium">years</div>
+                      <div className="mt-1 w-0 min-w-full text-xs md:text-sm leading-snug text-white/90">Combined Founder Experience</div>
                     </div>
                   </div>
                 </div>
@@ -768,7 +738,7 @@ export default function Home() {
               {/* Description Paragraph */}
               <p className="text-[20px] leading-relaxed" style={{ color: "#4b5563" }}>
               At FinMates, we're not simply bean counters. Think of us as your financial sherpas, guiding you through the often bewildering world where Finance, Accounts, and Taxation converge.
-               We've honed our skills for over 16 years. Experience? We bring it.
+               Our founders bring over 40 years of combined experience. Experience? We bring it.
               </p>
 
               {/* Key Highlights */}
@@ -815,7 +785,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { value: 16, suffix: "+", label: "Years of Experience" },
+              { value: 40, suffix: "+", label: "Years of Combined Founder Experience" },
               { value: 300, suffix: "+", label: "Businesses Served" },
               { value: 1200, suffix: "+", label: "Projects Delivered" },
               { value: 99, suffix: "%", label: "Client Satisfaction" },
@@ -870,7 +840,7 @@ export default function Home() {
               {/* Value Boxes - 2x2 Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
                 {/* Client-Centric Approach */}
-                <div className="flex items-start space-x-3 md:space-x-4 value-box">
+                <div className="flex items-start space-x-3 md:space-x-4">
                   <div className="flex-shrink-0">
                     <div
                       className="w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center"
@@ -889,7 +859,7 @@ export default function Home() {
                 </div>
 
                 {/* Integrity and Transparency */}
-                <div className="flex items-start space-x-3 md:space-x-4 value-box">
+                <div className="flex items-start space-x-3 md:space-x-4">
                   <div className="flex-shrink-0">
                     <div
                       className="w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center"
@@ -909,7 +879,7 @@ export default function Home() {
                 </div>
 
                 {/* Innovation and Adaptability */}
-                <div className="flex items-start space-x-3 md:space-x-4 value-box">
+                <div className="flex items-start space-x-3 md:space-x-4">
                   <div className="flex-shrink-0">
                     <div
                       className="w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center"
@@ -929,7 +899,7 @@ export default function Home() {
                 </div>
 
                 {/* Collaborative Excellence */}
-                <div className="flex items-start space-x-3 md:space-x-4 value-box">
+                <div className="flex items-start space-x-3 md:space-x-4">
                   <div className="flex-shrink-0">
                     <div
                       className="w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center"
@@ -1316,9 +1286,9 @@ export default function Home() {
                               <button className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-blue-600 transition-colors">
                                 <Mail className="w-4 h-4" />
                               </button>
-                              <button className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-blue-600 transition-colors">
+                              {/* <button className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-blue-600 transition-colors">
                                 <Phone className="w-4 h-4" />
-                              </button>
+                              </button> */}
                             </div>
                           </div>
                         </div>

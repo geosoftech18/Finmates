@@ -227,34 +227,34 @@ export function buildCollectionPageJsonLd(input: {
 export function buildServicesItemListJsonLd() {
   const services: ServiceSchemaInput[] = [
     {
-      name: 'CFO Services',
+      name: 'CFO Advisory',
       path: '/services/cfo-services',
-      description: 'Virtual and on-site CFO services for SMEs in India.',
+      description: 'Virtual and on-site CFO advisory for SMEs in India.',
     },
     {
-      name: 'Direct Tax',
+      name: 'Tax & Regulatory',
       path: '/services/direct-tax',
-      description: 'Direct tax advisory and compliance services for businesses in India.',
+      description: 'Direct tax, GST and corporate compliance support for businesses in India.',
     },
     {
-      name: 'F&A Outsourcing',
+      name: 'Global Outsourcing',
       path: '/services/F&A-outsourcing',
       description: 'Finance and accounting outsourcing for growing businesses.',
     },
     {
-      name: 'M&A Advisory',
+      name: 'Accounting & Compliance',
       path: '/services/M&A-Advisory',
-      description: 'M&A advisory and corporate fundraising support.',
+      description: 'Accounting, reconciliation, payroll and filing deadline support.',
     },
     {
-      name: 'SME IPO',
+      name: 'IPO Readiness',
       path: '/services/SME-IPO',
-      description: 'SME IPO readiness and listing advisory in India.',
+      description: 'IPO readiness support for financial records, reporting, governance and internal controls.',
     },
     {
-      name: 'Annual Report Preparation',
+      name: 'Transaction Advisory',
       path: '/services/annual-report-preparation',
-      description: 'Annual report preparation and financial reporting services.',
+      description: 'Financial models, funding options and due diligence support for acquisitions.',
     },
   ]
 

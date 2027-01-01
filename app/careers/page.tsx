@@ -174,7 +174,7 @@ export default function CareersPage() {
               </p>
             </div>
             <div className="w-full md:w-1/2">
-              <Image alt="hero" width={800} height={800} className="rounded-md" src="/careers/careers.jpg" />
+              <Image alt="hero" width={800} height={800} className="rounded-md" src="/careers/Join Our Team.png" />
             </div>
           </div>
         </section>
@@ -199,7 +199,7 @@ export default function CareersPage() {
                       width={600}
                       height={600}
                       className="rounded-xl"
-                      src="/careers/careers.jpg"
+                      src="/careers/want-to-work.png"
                     />
                   </div>
                 </div>
@@ -220,7 +220,7 @@ export default function CareersPage() {
                       width={600}
                       height={600}
                       className="rounded-xl"
-                      src="/careers/careers.jpg"
+                      src="/careers/work-culture.png"
                     />
                   </div>
                 </div>

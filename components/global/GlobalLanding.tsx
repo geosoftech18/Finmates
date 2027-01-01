@@ -25,9 +25,6 @@ import {
   Laptop,
   CirclePlay,
   BarChart3,
-  BookUser,
-  Shield,
-  RefreshCw,
   Share2,
   Building2,
   Package,
@@ -55,7 +52,7 @@ const HERO_GREEN = FM_BLUE
 const HERO_NAVY = FM_INDIGO
 
 const trustItems = [
-  { bold: '16+', rest: 'Years of CA professional experience', icon: CalendarDays },
+  { bold: '40+', rest: 'Years of combined founder experience', icon: CalendarDays },
   { bold: 'CA-led', rest: 'Team', icon: Users },
   { bold: 'Dedicated', rest: 'Team Model', icon: Layers },
   { bold: 'Confidential', rest: 'by Design', icon: Lock },
@@ -121,29 +118,29 @@ const services = [
 
 const roles = [
   {
-    title: 'Accountant / Senior Accountant',
-    body: 'Day-to-day bookkeeping, AP, AR and reconciliations.',
-    icon: Users,
-    image: '/global/team-accountant.jpg',
+    title: 'Pinkesh Jain',
+    body: 'Founder & CFO Lead',
+    image: '/team/pinkesh%20jain.png',
   },
   {
-    title: 'Finance Manager / Controller',
-    body: 'Month-end close, reporting, process control and your main point of contact.',
-    icon: BookUser,
-    image: '/global/team-manager.jpg',
+    title: 'Sumit Khasgiwala',
+    body: 'Co Founder & Lead Taxation',
+    image: '/team/sumit_khasgiwala.jpeg',
   },
   {
-    title: 'CA Reviewer',
-    body: 'Independent quality review before numbers reach you.',
-    icon: Shield,
-    image: '/global/team-ca-reviewer.jpg',
+    title: 'Rajat Jain',
+    body: 'Chartered Accountant',
+    image: '/team/CA%20Rajat%20Jain.png',
   },
   {
-    title: 'Virtual CFO',
-    body: 'Strategy, forecasting, fundraising readiness and board-level reporting.',
-    href: '/services/cfo-services',
-    icon: RefreshCw,
-    image: '/global/team-cfo.jpg',
+    title: 'Varsha Jain',
+    body: 'Lead Outsourcing Accountant',
+    image: '/team/Varsha%20Jain.png',
+  },
+  {
+    title: 'CS Jaymin',
+    body: 'Corporate Legal & Governance Advisor',
+    image: '/team/jaymin.jpg',
   },
 ]
 
@@ -253,25 +250,25 @@ const markets = [
   },
   {
     name: 'United Kingdom',
-    href: '/global#enquiry',
+    href: '/global/uk',
     icon: Globe2,
     image: '/global/market-uk.jpg',
   },
   {
     name: 'United States',
-    href: '/global#enquiry',
+    href: '/global/usa',
     icon: Globe2,
     image: '/global/market-us.jpg',
   },
   {
     name: 'Canada',
-    href: '/global#enquiry',
+    href: '/global/canada',
     icon: Globe2,
     image: '/global/why-global-building.jpg',
   },
   {
     name: 'Australia',
-    href: '/global#enquiry',
+    href: '/global/australia',
     icon: Globe2,
     image: '/global/market-australia.jpg',
   },
@@ -437,7 +434,7 @@ const confidentiality = [
 const whyUs = [
   {
     title: 'Led by experienced Chartered Accountants',
-    body: 'Led by Chartered Accountants with over 16 years of professional experience in finance, accounting and business advisory.',
+    body: 'Led by Chartered Accountants with over 40 years of combined founder experience in finance, accounting and business advisory.',
     icon: CalendarDays,
   },
   {
@@ -592,7 +589,7 @@ export default function GlobalLanding() {
             {/* Right — professional + glass card (desktop only) */}
             <div className="relative z-10 hidden lg:block lg:col-span-5 xl:col-span-6 h-[480px]">
               <img
-                src="/global/hero-professional.png"
+                src="/global/global-hero-model.png"
                 alt="FinMates Global finance professional"
                 className="absolute -bottom-6 left-3 right-[5%] h-full w-auto max-w-none object-contain object-bottom select-none pointer-events-none"
                 style={{ mixBlendMode: 'screen' }}
@@ -718,7 +715,7 @@ export default function GlobalLanding() {
               Hiring, training and retaining a finance team in a high-cost market is slow and expensive, and a single resignation can stall your month-end. Outsourcing to a qualified team in India gives you the same discipline at a fraction of the in-house overhead, with people who work only on your books.
               </p>
               <p className="text-[15px] sm:text-base leading-relaxed mb-10 max-w-xl" style={{ color: '#445265' }}>
-              FinMates Global is the international finance and accounting outsourcing arm of FinMates, the Mumbai-based finance firm trusted by Indian businesses for more than 16 years. We bring that same CA-led rigour to companies in the UAE and beyond.              </p>
+              FinMates Global is the international finance and accounting outsourcing arm of FinMates, the Mumbai-based finance firm trusted by Indian businesses and backed by more than 40 years of combined founder experience. We bring that same CA-led rigour to companies in the UAE and beyond.              </p>
 
               <ul className="flex flex-wrap lg:flex-nowrap items-stretch">
                 {whyPoints.map((point, i) => {
@@ -867,64 +864,6 @@ export default function GlobalLanding() {
 
             <div className="lg:flex-1 min-w-0">
               <TeamRolesCarousel roles={roles} />
-
-              {/* Desktop — unchanged */}
-              <div className="hidden lg:flex justify-end items-stretch gap-5 sm:gap-6 lg:gap-7 pl-4 sm:pl-6 lg:pl-10">
-                {roles.map((role) => {
-                  return (
-                    <div
-                      key={role.title}
-                      className="relative flex-1 min-w-[118px] max-w-[180px]"
-                    >
-                      <div
-                        className="relative bg-white overflow-hidden h-full flex flex-col"
-                        style={{
-                          transform: 'skewX(-9deg)',
-                          boxShadow: '0 10px 22px rgba(0,0,0,0.25)',
-                          borderLeft: `10px solid ${HERO_GREEN}`,
-                          borderBottom: `8px solid ${HERO_GREEN}`,
-                        }}
-                      >
-                        <div className="relative h-[148px] sm:h-[168px] lg:h-[180px] overflow-hidden shrink-0">
-                          <img
-                            src={role.image}
-                            alt={role.title}
-                            className="absolute inset-0 w-full h-full object-cover object-top"
-                            style={{ transform: 'skewX(9deg) scale(1.14)', transformOrigin: 'center' }}
-                          />
-                          <div
-                            className="absolute inset-x-0 bottom-0 h-4"
-                            style={{
-                              background:
-                                'linear-gradient(to top, rgba(255,255,255,0.95), transparent)',
-                              transform: 'skewX(9deg) scaleX(1.15)',
-                            }}
-                            aria-hidden
-                          />
-                        </div>
-                        <div
-                          className="px-2.5 pt-2 pb-2.5 flex flex-col items-center justify-start text-center bg-white min-h-[58px]"
-                          style={{ transform: 'skewX(9deg)' }}
-                        >
-                          <h3
-                            className="text-[10px] sm:text-[14px] font-bold leading-snug"
-                            style={{ color: HERO_NAVY }}
-                          >
-                            {role.href ? (
-                              <a href={role.href} className="hover:underline" style={{ color: HERO_NAVY }}>
-                                {role.title}
-                              </a>
-                            ) : (
-                              role.title
-                            )}
-                          </h3>
-                          <p className="sr-only">{role.body}</p>
-                        </div>
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
             </div>
           </div>
         </div>

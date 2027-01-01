@@ -13,7 +13,7 @@ import { pageCanonical } from "@/lib/seo"
 import { buildFaqPageJsonLd, buildServiceJsonLd } from "@/lib/seo-schemas"
 
 export const metadata: Metadata = {
-  title: "F&A Outsourcing & Accounting Services for Businesses | FinMates",
+  title: "Global Outsourcing & Accounting Services for Businesses | FinMates",
   description:
     "F&A outsourcing and accounting services that streamline bookkeeping, payables and reporting. Reduce costs, improve accuracy and free internal teams. Learn more about outsourcing with FinMates.",
   ...pageCanonical("/services/F&A-outsourcing"),
@@ -53,7 +53,7 @@ export default function Page() {
       <JsonLd
         data={[
           buildServiceJsonLd({
-            name: "F&A Outsourcing",
+            name: "Global Outsourcing",
             description:
               "F&A outsourcing and accounting services that streamline bookkeeping, payables and reporting for growing businesses.",
             path: "/services/F&A-outsourcing",
@@ -83,11 +83,11 @@ export default function Page() {
               items={[
                 { label: "Home", href: "/" },
                 { label: "Services", href: "/services" },
-                { label: "F&A Outsourcing" },
+                { label: "Global Outsourcing" },
               ]}
             />
             <h1 className="w-full text-center xl:text-5xl font-bold text-white md:text-start text-3xl lg:text-5xl">
-            F&A Outsourcing for Growing Businesses
+            Global Outsourcing for Growing Businesses
             </h1>
             <h2 className="w-full text-center text-xl font-bold text-white md:text-start md:text-2xl lg:text-3xl">
             Streamline finance operations and improve reporting clarity
@@ -108,7 +108,7 @@ export default function Page() {
           <div className="flex w-full flex-col lg:flex-row lg:justify-between">
             <div className="w-full flex-col items-center justify-center">
               <h3 className="mb-5 text-center text-lg text-p-3 md:ml-5 lg:text-start">
-              Result-Based F&A Outsourcing Framework
+              Result-Based Global Outsourcing Framework
               </h3>
               <h2 className="text-center text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-p-3  lg:ml-4 lg:text-start ">
                 <div>

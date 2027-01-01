@@ -18,10 +18,10 @@ const SERVICES = [
 
 const COUNTRIES = [
   { label: 'UAE', href: '/global/uae' },
-  { label: 'UK', href: '/global#countries' },
-  { label: 'USA', href: '/global#countries' },
-  { label: 'Canada', href: '/global#countries' },
-  { label: 'Australia', href: '/global#countries' },
+  { label: 'UK', href: '/global/uk' },
+  { label: 'USA', href: '/global/usa' },
+  { label: 'Canada', href: '/global/canada' },
+  { label: 'Australia', href: '/global/australia' },
 ]
 
 export default function GlobalFooter() {
@@ -110,7 +110,7 @@ export default function GlobalFooter() {
       <div className="border-t border-white/10">
         <div className="mx-auto max-w-[90rem] px-6 md:px-10 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-white/55">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <a href="/global/privacy" className="hover:text-white transition-colors">
+            <a href="/privacy" className="hover:text-white transition-colors">
               Privacy Policy
             </a>
             <span aria-hidden>|</span>

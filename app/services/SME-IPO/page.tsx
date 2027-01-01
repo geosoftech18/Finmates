@@ -13,7 +13,7 @@ import { pageCanonical } from "@/lib/seo"
 import { buildFaqPageJsonLd, buildServiceJsonLd } from "@/lib/seo-schemas"
 
 export const metadata: Metadata = {
-  title: "SME IPO Readiness & Listing Advisory in India | FinMates",
+  title: "IPO Readiness & Listing Advisory in India | FinMates",
   description:
     "SME IPO readiness and listing advisory to guide your company to the public markets in India. Ensure compliance, documentation and financial preparedness. Learn more and plan your SME IPO.",
   ...pageCanonical("/services/SME-IPO"),
@@ -53,7 +53,7 @@ export default function Page() {
       <JsonLd
         data={[
           buildServiceJsonLd({
-            name: "SME IPO Readiness",
+            name: "IPO Readiness",
             description:
               "SME IPO readiness and listing advisory to guide companies to the public markets in India.",
             path: "/services/SME-IPO",
@@ -83,11 +83,11 @@ export default function Page() {
               items={[
                 { label: "Home", href: "/" },
                 { label: "Services", href: "/services" },
-                { label: "SME IPO" },
+                { label: "IPO Readiness" },
               ]}
             />
             <h1 className="w-full text-center xl:text-6xl font-bold text-white md:text-start text-4xl lg:text-6xl">
-            SME IPO Readiness for Ambitious Businesses
+            IPO Readiness for Ambitious Businesses
             </h1>
             <h2 className="w-full text-center text-xl font-bold text-white md:text-start md:text-2xl lg:text-4xl">
             Prepare to go public with confidence and compliance

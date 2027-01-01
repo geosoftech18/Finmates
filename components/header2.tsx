@@ -26,11 +26,12 @@ export default function FinmatesHeader() {
   const [email, setEmail] = React.useState("")
   const [service, setService] = React.useState("")
   const SERVICES = [
-    "CFO Services",
-    "F&A Outsourcing",
-    "Direct tax and regulatory services",
-    "Corporate Fundraising and M&A Advisory",
-    "SME IPO readiness support",
+    "CFO Advisory",
+    "Global Outsourcing",
+    "Tax & Regulatory",
+    "Accounting & Compliance",
+    "IPO Readiness",
+    "Transaction Advisory",
   ]
 
   // Scroll state -> adds shadow/background like the original (data-scrolled)

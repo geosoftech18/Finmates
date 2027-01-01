@@ -1,12 +1,13 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
+import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
-import { ChevronLeft, ChevronRight, ArrowRight, Calendar, MapPin, Phone, Clock, Menu, X } from "lucide-react"
+import { ChevronLeft, ChevronRight, ArrowRight, Calendar, MapPin, Phone, Clock, Mail } from "lucide-react"
 import MagneticCursor from "@/components/MagneticCursor"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
@@ -17,25 +18,37 @@ import PageBreadcrumbs from "@/components/seo/PageBreadcrumbs"
 import JsonLd from "@/components/seo/JsonLd"
 import { buildServicesItemListJsonLd } from "@/lib/seo-schemas"
 
-
+interface ServiceBlog {
+  id: string
+  title: string
+  slug: string
+  excerpt: string | null
+  featuredImage: string | null
+  author: string
+  publishedAt: string | null
+  createdAt: string
+}
 
 export default function ServicesPage() {
   const [activeTab, setActiveTab] = useState("financial-services")
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [currentSlide, setCurrentSlide] = useState(0)
+  const [currentArticle, setCurrentArticle] = useState(0)
+  const [latestBlogs, setLatestBlogs] = useState<ServiceBlog[]>([])
+  const router = useRouter()
   const totalSlides = 3
 
   const services = [
     {
-      title: "CFO Services",
-      subtitle: "Strategic Financial Leadership On-site & Virtually",
+      title: "CFO Advisory",
+      subtitle: "Review cash flow and budgets with a Virtual CFO.",
       description:
         "Unlock the expertise of seasoned CFOs to drive strategic decision-making and financial leadership. Whether on-site or virtual, our CFO services optimize cash flow, enhance profitability, and guide your business towards sustainable growth.",
       image: "/services/CFO_Services.jpg",
       link:"/services/cfo-services"
     },
     {
-      title: "F&A Outsourcing",
+      title: "Global Outsourcing",
       subtitle: "Efficient Finance and Accounting Solutions",
       description:
         "Efficient Finance and Accounting Solutions Transform your finance and accounting functions with FinMates' F&A outsourcing solutions. From meticulous management of Accounts Payable and Collections to seamless Period Closing and strategic Automation, our experts deliver cost-effective solutions, freeing up your internal team for strategic analysis and decision support.",
@@ -43,36 +56,36 @@ export default function ServicesPage() {
       link:"/services/F&A-outsourcing"
     },
     {
-      title: "Direct tax and regulatory services",
-      subtitle: "Expert Guidance for Complex Financial Transactions",
+      title: "Tax & Regulatory",
+      subtitle: "Manage direct tax, GST and corporate compliance.",
       description:
         "Expert Guidance for Complex Financial Transactions Trust FinMates for expert advisory services that navigate the intricacies of direct and indirect taxes, as well as mergers and acquisitions. Our team provides strategic advice to ensure compliance and success in a dynamic financial landscape.",
       image: "/services/tax.png",
       link:"/services/direct-tax"
     },
     {
-      title: "Corporate Fundraising and M&A Advisory",
+      title: "Accounting & Compliance",
       subtitle: "Strategic Financial Services",
       description:
-        "We provide end-to-end corporate finance solutions, including pitch deck creation, financial modeling, fundraising advisory, debt financing, due diligence, and M&A support, ensuring streamlined processes and optimal outcomes for our clients.",
+        "Keep accounts up to date, reconcile balances, process payroll and track filing deadlines.",
       image: "/services/Office_of_CFO.jpg",
       link:"/services/M&A-Advisory"
     },
     {
-      title: "SME IPO readness support",
+      title: "IPO Readiness",
       subtitle: "Guidance for Going Public",
       description:
-        "Take the leap into the public domain with confidence through FinMates' SME IPO Listing services. Our expert guidance ensures compliance and success in navigating the complexities of going public, propelling your business to the next level.",
+        "Review financial records, reporting processes, governance and internal controls before listing.",
       image: "/services/SME_IPO_Listing.jpg",
       link:"/services/SME-IPO"
     },
     {
-    title: "Annual Report Preparation",
+    title: "Transaction Advisory",
       subtitle: "Comprehensive Financial Reporting",
       description:
-        "We prepare comprehensive annual reports for listed companies, ensuring compliance with SEBI regulations and investor-ready visual layouts.",
+        "Prepare financial models, assess funding options and support due diligence for acquisitions.",
         image: "/services/F&A.png",
-      link:"services/annual-report-preparation"
+      link:"/services/annual-report-preparation"
     },
   ]
 
@@ -179,6 +192,33 @@ export default function ServicesPage() {
       image: "/admin-profile.png",
     },
   ]
+
+  useEffect(() => {
+    const fetchLatestBlogs = async () => {
+      try {
+        const response = await fetch("/api/blogs?published=true&limit=3")
+        const result = await response.json()
+        if (result.success) {
+          setLatestBlogs(result.data.blogs || [])
+        }
+      } catch (error) {
+        console.error("Failed to fetch latest blogs:", error)
+      }
+    }
+
+    fetchLatestBlogs()
+  }, [])
+
+  useEffect(() => {
+    if (latestBlogs.length === 0) {
+      setCurrentArticle(0)
+      return
+    }
+
+    if (currentArticle >= latestBlogs.length) {
+      setCurrentArticle(0)
+    }
+  }, [latestBlogs, currentArticle])
 
   return (
     <div className="min-h-screen bg-white">
@@ -498,8 +538,8 @@ export default function ServicesPage() {
                   </div>
                   <div>
                     <p className="text-sm text-white">
-                      Finmate Business Solutions Pvt Ltd. Lmt B-715 Jaswanti Allied Business Center, Ramchandra Lane,
-                      Kanchpada Malad W , Mumbai - 400064.
+                    Finmate Business Solutions Pvt Ltd. 1502, Arc One (Lotus) Monginis factory Lane New Link Road,opposite City Mall & Tanisque Showroom,
+                    Andheri West, Mumbai, Maharashtra 400053.
                     </p>
                   </div>
                 </div>
@@ -508,7 +548,15 @@ export default function ServicesPage() {
                     <Phone />
                   </div>
                   <div>
-                    <p className="text-sm text-white">Phone: +09833943176 & Email: info@finmates.in.</p>
+                    <p className="text-sm text-white">Phone: +09833943176</p>
+                  </div>
+                </div>
+                <div className="my-3 flex items-center rounded-lg border border-gray-200 p-4">
+                  <div className="mr-4 flex items-center justify-center rounded-full bg-blue-600 p-2 text-xl text-white">
+                    <Mail />
+                  </div>
+                  <div>
+                    <p className="text-sm text-white">Email: info@finmates.in</p>
                   </div>
                 </div>
                 <div className="my-3 flex items-center rounded-lg border border-gray-200 p-4">
@@ -520,7 +568,7 @@ export default function ServicesPage() {
                   </div>
                 </div>
               </div>
-              <div className="my-5 flex w-full items-center justify-center py-3 md:w-1/2">
+              {/* <div className="my-5 flex w-full items-center justify-center py-3 md:w-1/2">
                 <div className="mr-2 flex h-10 w-10 items-center justify-center rounded-full bg-white p-2 text-blue-800">
                   <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z" />
@@ -543,7 +591,7 @@ export default function ServicesPage() {
                     <circle cx="18.5" cy="5.5" r="1.5" />
                   </svg>
                 </div>
-              </div>
+              </div> */}
             </div>
           </div>
         </section>
@@ -562,136 +610,137 @@ export default function ServicesPage() {
             </h2>
           </div>
 
-          {/* Article Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* Article 1 */}
-            <div className="group relative bg-white rounded-lg shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden">
-              <div className="p-10 relative overflow-hidden">
-                {/* Hover overlay rises from bottom to top */}
-                <div className="absolute inset-0 bg-[#008bd0] transform translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
-                <div className="relative z-10">
-                  {/* Date Section */}
-                  <div className="flex items-center w-3/6 space-x-2 mb-4 group-hover:bg-white">
-                    <div className="text-gray-400 pl-1">📅</div>
-                    <span className="text-sm text-gray-500">October 28, 2023</span>
-                  </div>
+          {/* Article Cards - Desktop Grid / Mobile Carousel */}
+          {latestBlogs.length === 0 ? (
+            <div className="text-center py-10">
+              <p className="text-lg text-gray-500">No articles available right now.</p>
+            </div>
+          ) : (
+            <>
+              <div className="hidden md:grid md:grid-cols-3 gap-8">
+                {latestBlogs.map((blog) => (
+                  <div key={blog.id} className="group relative bg-white rounded-lg shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden">
+                    <div className="p-10 relative overflow-hidden">
+                      <div className="absolute inset-0 bg-[#008bd0] transform translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
+                      <div className="relative z-10">
+                        <div className="flex items-center space-x-2 mb-4 group-hover:bg-white">
+                          <div className="text-gray-400 pl-1">📅</div>
+                          <span className="text-sm text-gray-500">
+                            {new Date(blog.publishedAt ?? blog.createdAt).toLocaleDateString("en-US", {
+                              month: "long",
+                              day: "numeric",
+                              year: "numeric",
+                            })}
+                          </span>
+                        </div>
 
-                  {/* Article Title */}
-                  <h3 className="text-xl font-bold mb-10 leading-tight  text-[#002244] group-hover:text-white" >
-                  the transform Community create a lasting impact
-                  </h3>
+                        <h3 className="text-xl font-bold mb-10 leading-tight text-[#002244] group-hover:text-white">
+                          {blog.title}
+                        </h3>
 
-                  {/* Author Section */}
-                  <div className="flex items-center space-x-3 mb-12">
-                    <img
-                      src="/about/value.jpg?height=32&width=32"
-                      alt="Admin profile"
-                      className="w-8 h-8 rounded-full object-cover"
-                    />
-                    <div className="flex items-center space-x-1">
-                      <span className="text-base text-gray-500 group-hover:text-white">Posted By</span>
-                      <span className="text-base font-bold  text-[#002244] group-hover:text-white" >
-                        admin
-                      </span>
+                        <div className="flex items-center space-x-3 mb-12">
+                          <img
+                            src={blog.featuredImage || "/about/value.jpg?height=32&width=32"}
+                            alt={blog.author}
+                            className="w-8 h-8 rounded-full object-cover"
+                          />
+                          <div className="flex items-center space-x-1">
+                            <span className="text-base text-gray-500 group-hover:text-white">Posted By</span>
+                            <span className="text-base font-bold text-[#002244] group-hover:text-white">{blog.author}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="rounded-b-lg border-t border-gray-100 p-4 flex items-center justify-between transition-colors duration-300 group-hover:bg-[#001736] group-hover:text-white">
+                      <button onClick={() => router.push(`/blog/${blog.slug}`)} className="text-sm font-medium group-hover:text-white hover:underline">
+                        Read More
+                      </button>
+                      <ArrowRight className="w-4 h-4 group-hover:text-white" />
                     </div>
                   </div>
-                </div>
+                ))}
               </div>
-              {/* Footer */}
-              <div className="rounded-b-lg border-t border-gray-100 p-4 flex items-center justify-between transition-colors duration-300 group-hover:bg-[#001736] group-hover:text-white">
-                <button className="text-sm font-medium group-hover:text-white hover:underline">
-                  Read More
-                </button>
-                <ArrowRight className="w-4 h-4 group-hover:text-white" />
-              </div>
-            </div>
 
-            {/* Article 2 */}
-            <div className="group relative bg-white rounded-lg shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden">
-              <div className="p-10 relative overflow-hidden">
-                {/* Hover overlay rises from bottom to top */}
-                <div className="absolute inset-0 bg-[#008bd0] transform translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
-                <div className="relative z-10">
-                  {/* Date Section */}
-                  <div className="flex items-center w-3/6 space-x-2 mb-4 group-hover:bg-white">
-                    <div className="text-gray-400 pl-1">📅</div>
-                    <span className="text-sm text-gray-500">October 25, 2023</span>
+              {/* Mobile Carousel */}
+              <div className="md:hidden">
+                <div className="relative overflow-hidden">
+                  <button
+                    onClick={() => setCurrentArticle((currentArticle - 1 + latestBlogs.length) % latestBlogs.length)}
+                    className="absolute -left-2 top-1/2 transform -translate-y-1/2 z-10 bg-white/90 hover:bg-white rounded-full p-2 shadow-lg transition-all duration-300 hover:scale-110"
+                    aria-label="Previous article"
+                  >
+                    <ChevronLeft className="w-5 h-5 text-gray-700" />
+                  </button>
+
+                  <button
+                    onClick={() => setCurrentArticle((currentArticle + 1) % latestBlogs.length)}
+                    className="absolute -right-2 top-1/2 transform -translate-y-1/2 z-10 bg-white/90 hover:bg-white rounded-full p-2 shadow-lg transition-all duration-300 hover:scale-110"
+                    aria-label="Next article"
+                  >
+                    <ChevronRight className="w-5 h-5 text-gray-700" />
+                  </button>
+
+                  <div className="flex transition-transform duration-500 ease-in-out" style={{ transform: `translateX(-${currentArticle * 100}%)` }}>
+                    {latestBlogs.map((blog) => (
+                      <div key={blog.id} className="w-full flex-shrink-0 px-2">
+                        <div className="group relative bg-white rounded-lg shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden">
+                          <div className="p-6 relative overflow-hidden">
+                            <div className="absolute inset-0 bg-[#008bd0] transform translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
+                            <div className="relative z-10">
+                              <div className="flex items-center space-x-2 mb-4 group-hover:bg-white">
+                                <div className="text-gray-400 pl-1">📅</div>
+                                <span className="text-sm text-gray-500">
+                                  {new Date(blog.publishedAt ?? blog.createdAt).toLocaleDateString("en-US", {
+                                    month: "long",
+                                    day: "numeric",
+                                    year: "numeric",
+                                  })}
+                                </span>
+                              </div>
+
+                              <h3 className="text-lg font-bold mb-6 leading-tight text-[#002244] group-hover:text-white">
+                                {blog.title}
+                              </h3>
+
+                              <div className="flex items-center space-x-3 mb-8">
+                                <img
+                                  src={blog.featuredImage || "/about/value.jpg?height=32&width=32"}
+                                  alt={blog.author}
+                                  className="w-8 h-8 rounded-full object-cover"
+                                />
+                                <div className="flex items-center space-x-1">
+                                  <span className="text-sm text-gray-500 group-hover:text-white">Posted By</span>
+                                  <span className="text-sm font-bold text-[#002244] group-hover:text-white">{blog.author}</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="rounded-b-lg border-t border-gray-100 p-4 flex items-center justify-between transition-colors duration-300 group-hover:bg-[#001736] group-hover:text-white">
+                            <button onClick={() => router.push(`/blog/${blog.slug}`)} className="text-sm font-medium group-hover:text-white hover:underline">
+                              Read More
+                            </button>
+                            <ArrowRight className="w-4 h-4 group-hover:text-white" />
+                          </div>
+                        </div>
+                      </div>
+                    ))}
                   </div>
+                </div>
 
-                  {/* Article Title */}
-                  <h3 className="text-xl font-bold mb-10 leading-tight  text-[#002244] group-hover:text-white" >
-                  the transform Community create a lasting impact
-                  </h3>
-
-                  {/* Author Section */}
-                  <div className="flex items-center space-x-3 mb-12">
-                    <img
-                      src="/about/value.jpg?height=32&width=32"
-                      alt="Admin profile"
-                      className="w-8 h-8 rounded-full object-cover"
+                <div className="flex justify-center mt-6 space-x-2">
+                  {latestBlogs.map((blog, index) => (
+                    <button
+                      key={blog.id}
+                      onClick={() => setCurrentArticle(index)}
+                      className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                        index === currentArticle ? "bg-[#008bd0] w-6" : "bg-gray-300"
+                      }`}
                     />
-                    <div className="flex items-center space-x-1">
-                      <span className="text-base text-gray-500 group-hover:text-white">Posted By</span>
-                      <span className="text-base font-bold  text-[#002244] group-hover:text-white">
-                        admin
-                      </span>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
-              {/* Footer */}
-              <div className="rounded-b-lg border-t border-gray-100 p-4 flex items-center justify-between transition-colors duration-300 group-hover:bg-[#001736] group-hover:text-white">
-                <button className="text-sm font-medium group-hover:text-white hover:underline">
-                  Read More
-                </button>
-                <ArrowRight className="w-4 h-4 group-hover:text-white" />
-              </div>
-            </div>
-            
-            
-
-            {/* Article 3 */}
-            <div className="group relative bg-white rounded-lg shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden">
-              <div className="p-10 relative overflow-hidden">
-                {/* Hover overlay rises from bottom to top */}
-                <div className="absolute inset-0 bg-[#008bd0] transform translate-y-full  group-hover:translate-y-0 transition-transform duration-500"></div>
-                <div className="relative z-10">
-                  {/* Date Section */}
-                  <div className="flex items-center text-center w-3/6 space-x-1 mb-4 group-hover:bg-white">
-                    <div className="text-gray-400 pl-1">📅</div>
-                    <span className="text-sm text-gray-500 ">October 22, 2023</span>
-                  </div>
-
-                  {/* Article Title */}
-                  <h3 className="text-xl font-bold mb-10 leading-tight group-hover:text-white text-[#002244]" >
-                  the transform Community create a lasting impact
-                  </h3>
-
-                  {/* Author Section */}
-                  <div className="flex items-center space-x-3 mb-12 ">
-                    <img
-                      src="/about/value.jpg?height=32&width=32"
-                      alt="Admin profile"
-                      className="w-8 h-8 rounded-full object-cover "
-                    />
-                    <div className="flex items-center space-x-1">
-                      <span className="text-base text-gray-500 group-hover:text-white">Posted By</span>
-                      <span className="text-base font-bold text-[#002244] group-hover:text-white" >
-                        admin
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              {/* Footer */}
-              <div className="rounded-b-lg border-t border-gray-100 p-4 flex items-center justify-between transition-colors duration-300 group-hover:bg-[#001736] group-hover:text-white">
-                <button className="text-sm font-medium group-hover:text-white hover:underline">
-                  Read More
-                </button>
-                <ArrowRight className="w-4 h-4 group-hover:text-white" />
-              </div>
-            </div>
-          </div>
+            </>
+          )}
         </div>
       </section>
         {/* <section className="h-full w-full bg-neutral-100">

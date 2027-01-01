@@ -44,7 +44,8 @@ export default function GlobalHeader() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const isGlobal = pathname?.startsWith('/global') ?? true
-  const isUae = pathname?.startsWith('/global/uae') ?? false
+  const countryPaths = ['/global/uae', '/global/uk', '/global/usa', '/global/canada', '/global/australia']
+  const countryPath = countryPaths.find((path) => pathname === path || pathname?.startsWith(`${path}/`))
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 2)
@@ -110,9 +111,9 @@ export default function GlobalHeader() {
     const hash = href.split('#')[1]
     if (!hash) return href
 
-    // Keep visitors on the UAE page for sections that exist there
-    if (isUae && ['services', 'industries', 'leadership', 'enquiry', 'compare-models', 'technology'].includes(hash)) {
-      return `/global/uae#${hash}`
+    // Keep visitors on a country page for sections that exist there
+    if (countryPath && ['services', 'industries', 'leadership', 'enquiry', 'compare-models', 'technology'].includes(hash)) {
+      return `${countryPath}#${hash}`
     }
     return href
   }

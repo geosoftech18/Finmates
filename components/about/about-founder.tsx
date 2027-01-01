@@ -53,15 +53,15 @@ function useScrollReveal() {
 const socialLinks = [
   { name: 'LinkedIn', icon: Linkedin, href: 'https://www.linkedin.com/in/ca-pinkesh-jain-bbb5bb110?utm_source=share_via&utm_content=profile&utm_medium=member_android', color: 'hover:bg-[#0077b5]' },
   { name: 'Email', icon: Mail, href: 'mailto:info@finmates.in', color: 'hover:bg-[#008bd0]' },
-  { name: 'Phone', icon: Phone, href: 'tel:+919833943176', color: 'hover:bg-[#003b8d]' },
+  // { name: 'Phone', icon: Phone, href: 'tel:+919833943176', color: 'hover:bg-[#003b8d]' },
 
 ];
 
 const achievements = [
   {
     icon: Building2,
-    label: "Years of Experience",
-    value: "16+",
+    label: "Years of Combined Founder Experience",
+    value: "40+",
     description: "Corporate finance leadership"
   },
   {
@@ -167,7 +167,7 @@ export default function AboutFounder() {
                   
                   {/* Social Links - Overlay on Image */}
                   <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-10">
-                    <div className="flex items-center gap-3 bg-white/95 backdrop-blur-md rounded-full px-4 py-3 shadow-xl border border-slate-200">
+                    <div className="flex items-center gap-3 bg-white/95 backdrop-blur-md rounded-full px-4 py-2 shadow-xl border border-slate-200">
                       {socialLinks.map((social) => {
                         const Icon = social.icon;
                         return (
@@ -221,7 +221,7 @@ export default function AboutFounder() {
             <Card className="p-8 bg-white border-2 border-slate-200 hover:border-[#003b8d]/30 transition-all duration-300">
               <div className="space-y-4 text-slate-600 leading-relaxed">
                 <p className="text-lg">
-                  With over <span className="font-bold text-[#008bd0]">16 years</span> of corporate finance experience,
+                  With over <span className="font-bold text-[#008bd0]">20 years</span> of corporate finance experience,
                   Pinkesh Jain has helped businesses build strong financial foundations through strategic planning,
                   process discipline, and result-oriented execution.
                 </p>

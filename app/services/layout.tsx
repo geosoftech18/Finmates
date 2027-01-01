@@ -4,7 +4,7 @@ import { pageCanonical } from '@/lib/seo'
 export const metadata: Metadata = {
   title: 'Financial Services & CFO Solutions | FinMates',
   description:
-    'Explore FinMates services — CFO, taxation, F&A outsourcing, M&A advisory, SME IPO and more.',
+    'Explore FinMates services — CFO Advisory, Tax & Regulatory, Global Outsourcing, Accounting & Compliance, IPO Readiness and Transaction Advisory.',
   ...pageCanonical('/services'),
 }
 

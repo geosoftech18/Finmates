@@ -13,7 +13,7 @@ import { pageCanonical } from "@/lib/seo"
 import { buildFaqPageJsonLd, buildServiceJsonLd } from "@/lib/seo-schemas"
 
 export const metadata: Metadata = {
-  title: "Direct Tax Advisory & Compliance Services in India | FinMates",
+  title: "Tax & Regulatory Services in India | FinMates",
   description:
     "Direct tax advisory and compliance services for businesses in India. Optimize tax planning, assessments and regulatory filings with experts. Contact us to simplify your direct tax matters.",
   ...pageCanonical("/services/direct-tax"),
@@ -53,7 +53,7 @@ export default function Page() {
       <JsonLd
         data={[
           buildServiceJsonLd({
-            name: "Direct Tax Advisory",
+            name: "Tax & Regulatory",
             description:
               "Direct tax advisory and compliance services for businesses in India. Optimize tax planning, assessments and regulatory filings with experts.",
             path: "/services/direct-tax",
@@ -83,11 +83,11 @@ export default function Page() {
               items={[
                 { label: "Home", href: "/" },
                 { label: "Services", href: "/services" },
-                { label: "Direct Tax" },
+                { label: "Tax & Regulatory" },
               ]}
             />
             <h1 className="w-full text-center sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white md:text-start  text-2xl ">
-              Direct Tax Advisory for Growing Businesses
+              Tax & Regulatory for Growing Businesses
             </h1>
             <h2 className="w-full text-center text-lg font-bold text-white md:text-start md:text-2xl lg:text-4xl">
               Stay compliant, reduce tax risk, and improve planning clarity

@@ -65,18 +65,24 @@ export default function GlobalEnquiryForm({
   heading,
   subheading,
   showSecondaryCta = true,
+  defaultCountry,
+  phoneCountry,
+  submitLabel,
 }: {
   market: Market
   heading: string
   subheading?: string
   showSecondaryCta?: boolean
+  defaultCountry?: string
+  phoneCountry?: string
+  submitLabel?: string
 }) {
   const [form, setForm] = useState({
     name: '',
     email: '',
     phone: '',
     company: '',
-    country: market === 'uae' ? 'United Arab Emirates' : '',
+    country: defaultCountry ?? (market === 'uae' ? 'United Arab Emirates' : ''),
     industry: '',
     service: '',
     transactions: '',
@@ -181,7 +187,7 @@ export default function GlobalEnquiryForm({
             Phone / WhatsApp<span className="text-rose-500">*</span>
           </label>
           <PhoneInput
-            country={market === 'uae' ? 'ae' : 'in'}
+            country={phoneCountry ?? (market === 'uae' ? 'ae' : 'in')}
             value={form.phone}
             onChange={(value) => update('phone', value)}
             inputProps={{
@@ -321,7 +327,7 @@ export default function GlobalEnquiryForm({
           />
           <label htmlFor="consent" className="text-xs text-slate-500 leading-relaxed">
             I agree to the{' '}
-            <a href="/global/privacy" className="text-[#1496D1] font-medium hover:underline">
+            <a href="/privacy" className="text-[#1496D1] font-medium hover:underline">
               Privacy Policy
             </a>{' '}
             and consent to be contacted by FinMates Global regarding my enquiry.
@@ -339,7 +345,7 @@ export default function GlobalEnquiryForm({
               background: `linear-gradient(90deg, ${GREEN} 0%, ${HEADING} 55%, #35b8d8 100%)`,
             }}
           >
-            {submitting ? 'Sending…' : market === 'uae' ? 'Request a Proposal' : 'Submit enquiry'}
+            {submitting ? 'Sending…' : submitLabel ?? (market === 'uae' ? 'Request a Proposal' : 'Submit enquiry')}
             <ArrowRight size={15} />
           </button>
           {showSecondaryCta ? (

@@ -13,37 +13,37 @@ import { pageCanonical } from "@/lib/seo"
 import { buildFaqPageJsonLd, buildServiceJsonLd } from "@/lib/seo-schemas"
 
 export const metadata: Metadata = {
-  title: "M&A Advisory & Corporate Fundraising Experts in India | FinMates",
+  title: "Accounting & Compliance Services in India | FinMates",
   description:
-    "M&A advisory and corporate fundraising services for growing companies in India. Get expert support on valuations, due diligence and deal structuring. Contact us to discuss your transaction.",
+    "Accounting and compliance support for growing companies in India. Keep accounts up to date, reconcile balances, process payroll and track filing deadlines.",
   ...pageCanonical("/services/M&A-Advisory"),
 }
 
 const faqs = [
     {
-      question: "How does strategic governance benefit my business?",
+      question: "What does Accounting & Compliance support include?",
       answer:
-        "Strategic governance ensures that financial strategies align with broader business goals, contributing to long-term sustainability."
+        "We keep accounts up to date, reconcile balances, process payroll and track filing deadlines so your finance records stay current."
     },
     {
-      question: "Can FinMates assist in fundraising for startups?",
+      question: "Can you reconcile bank and ledger balances?",
       answer:
-        "Absolutely. Our Office of CFO provides guidance in creating compelling business plans and navigating fundraising efforts, making it suitable for startups and established businesses."
+        "Yes. We review account balances, match supporting records and highlight differences that need a decision from your team."
     },
     {
-      question: "What operational areas does FinMates assist in?",
+      question: "Do you support payroll processing?",
       answer:
-        "We actively assist in various operational aspects, including process improvement, deal assistance, and day-to-day business decision support."
+        "Yes. We help process payroll records and keep the related accounting entries aligned with your books."
     },
     {
-      question: "How are customized solutions crafted under the Office of CFO?",
+      question: "How do you track filing deadlines?",
       answer:
-        "Customized solutions are crafted based on a thorough needs assessment, ensuring that each solution aligns with the unique requirements of your business."
+        "We maintain a filing calendar for the compliance items in scope and remind your team before each due date."
     },
     {
-      question: "What ongoing support is provided after the implementation phase?",
+      question: "Is this suitable for growing businesses?",
       answer:
-        "We offer continuous support, regularly reviewing and refining solutions to adapt to changing market dynamics and ensure sustained operational excellence."
+        "Yes. The support is set up around your current books, payroll cycle and filing calendar, and can expand as the business grows."
     },
   ]
 
@@ -53,9 +53,9 @@ export default function Page() {
       <JsonLd
         data={[
           buildServiceJsonLd({
-            name: "M&A Advisory",
+            name: "Accounting & Compliance",
             description:
-              "M&A advisory and corporate fundraising services for growing companies in India.",
+              "Accounting and compliance support for growing companies in India.",
             path: "/services/M&A-Advisory",
             serviceType: "Mergers and Acquisitions Advisory",
           }),
@@ -83,18 +83,17 @@ export default function Page() {
               items={[
                 { label: "Home", href: "/" },
                 { label: "Services", href: "/services" },
-                { label: "M&A Advisory" },
+                { label: "Accounting & Compliance" },
               ]}
             />
             <h1 className="w-full text-center xl:text-5xl font-bold text-white md:text-start text-3xl lg:text-5xl">
-            M&A Advisory and Fundraising for Growth-Stage Companies
+            Accounting & Compliance for Growing Businesses
             </h1>
             <h2 className="w-full text-center text-xl font-bold text-white md:text-start md:text-2xl lg:text-3xl">
-            Raise capital, execute deals, and de-risk major financial decisions
+            Keep accounts current, reconciled, and ready for filing
             </h2>
             <p className="text-center text-lg text-white md:text-start md:text-xl">
-              We help businesses prepare for high-stakes transactions with structured financial narratives, clean
-              diligence readiness, and execution support from planning to closure.
+              Keep accounts up to date, reconcile balances, process payroll and track filing deadlines.
             </p>
             <div className="flex justify-center md:items-center md:justify-start">
               <button className="rounded-md bg-[#008bd0] px-8 py-4 font-bold text-white">Lets Connect</button>
@@ -108,11 +107,11 @@ export default function Page() {
           <div className="flex w-full flex-col lg:flex-row lg:justify-between">
             <div className="w-full flex-col items-center justify-center">
               <h3 className="mb-5 text-center text-lg text-p-3 md:ml-5 lg:text-start">
-              Result-Based M&A and Fundraising Framework
+              Result-Based Accounting & Compliance Framework
               </h3>
               <h2 className="text-center text-3xl font-bold text-p-3 md:text-3xl lg:ml-4 lg:text-start lg:text-4xl">
                 <div>
-                  <span className="text-p-3">From Funding Pressure to Deal Readiness in 30-60 Days</span>
+                  <span className="text-p-3">From Delayed Books to Current Records in 30-60 Days</span>
                 </div>
               </h2>
             </div>
@@ -122,33 +121,33 @@ export default function Page() {
             {[
               {
                 h1: "Who is this for?",
-                h2: "Founders preparing for fundraising or transactions",
-                h3: "Startups, SMEs, and promoter-led businesses planning capital raise, debt structuring, or M&A activity.",
+                h2: "Businesses that need current books",
+                h3: "Growing companies that want accounts updated, balances reconciled and filing dates tracked.",
               },
               {
                 h1: "What we do",
-                h2: "End-to-end corporate finance support",
-                h3: "Pitch deck, financial model, valuation support, investor communication, diligence prep, and deal structuring support.",
+                h2: "Accounts, payroll and filing follow-through",
+                h3: "Keep accounts up to date, reconcile balances, process payroll and track filing deadlines.",
               },
               {
                 h1: "Results you get",
-                h2: "Sharper positioning and faster decisions",
-                h3: "Better investor conversations, improved transaction confidence, and higher execution readiness across stakeholders.",
+                h2: "Cleaner records and fewer missed dates",
+                h3: "Up-to-date books, clearer balances and a visible list of upcoming filings.",
               },
               {
                 h1: "Timeline",
-                h2: "30-60 day readiness cycle",
-                h3: "We build your transaction toolkit and execution roadmap in stages to support timely fundraising or M&A progress.",
+                h2: "30-60 day setup cycle",
+                h3: "We review the current books, close open items and set a repeatable monthly routine.",
               },
               {
-                h1: "Diligence and governance",
-                h2: "Reduce deal risk early",
-                h3: "Identify red flags, organize data rooms, and strengthen governance documentation before investor or buyer scrutiny.",
+                h1: "Reconciliations",
+                h2: "Balances checked against source records",
+                h3: "Bank, ledger and payroll balances are reviewed so differences are identified early.",
               },
               {
-                h1: "Execution support",
-                h2: "Guidance through each transaction stage",
-                h3: "Get practical support across negotiation, structuring, and closure so your team can execute with clarity and speed.",
+                h1: "Filing support",
+                h2: "Deadlines tracked with your team",
+                h3: "We follow the filing calendar and share what is due, what is ready and what still needs input.",
               },
             ].map((c, i) => (
               <div key={i} className="card-hover flex w-full flex-col items-center justify-center md:w-96">
@@ -173,48 +172,48 @@ export default function Page() {
             <WorkingProcessCarousel
               items={[
                 {
-                  title: "Comprehensive Due Diligence Support",
-                  desc: "Streamline due diligence processes for investors and vendors, identifying potential issues and facilitating smooth transactions across the cycle.",
+                  title: "Books Review and Clean-up",
+                  desc: "We review the current accounts, identify missing entries and bring the books up to date.",
                   bg: "white",
                   titleClass: "text-p",
                   textClass: "text-black",
                   icon: "https://images.ctfassets.net/787ztwmlvqd6/JMDycRqpAqYL3VZVwwpEj/69bd7de29ae7651b2cdc3eb0aa18d15a/Deal_Assistance.png"
                 },
                 {
-                  title: "M&A Facilitation Services",
-                  desc: "Guide M&A processes from ideation to post-acquisition integration, encompassing target identification, negotiation, due diligence, and structuring, to ensure project objectives are met and integration processes are seamless.",
+                  title: "Balance Reconciliation",
+                  desc: "Bank, ledger and related balances are matched to supporting records, and differences are listed for review.",
                   bg: "bg-p",
                   titleClass: "text-white",
                   textClass: "text-white",
                   icon: "https://images.ctfassets.net/787ztwmlvqd6/5k4yypwCed3pCenzgkWYq4/03c61dd839e571f0975b611ff47cc4dc/Automation_Integration.png",
                 },
                 {
-                  title: "Pitch Deck & Investment Teaser Creation",
-                  desc: "Crafting compelling pitch decks and concise investment teasers to showcase key business aspects and attract potential investors.",
+                  title: "Payroll Processing Support",
+                  desc: "Payroll records are processed and posted so salary entries stay aligned with the accounts.",
                   bg: "white",
                   titleClass: "text-p",
                   textClass: "text-black",
                   icon: "https://images.ctfassets.net/787ztwmlvqd6/77J4RnOj3CgwASKuSsw53N/19df2aadcd89b2c83e52a974bd070ed1/CFO_Services.jpg"
                 },
                 {
-                  title: "Financial Modeling Services",
-                  desc: "Building tailored financial models to support planning, decision-making, and business margin analysis for effective management",
+                  title: "Monthly Close Support",
+                  desc: "We help close the month with updated accounts, reconciled balances and a short list of open items.",
                   bg: "bg-p",
                   titleClass: "text-white",
                   textClass: "text-white",
                   icon: "https://images.ctfassets.net/787ztwmlvqd6/3sf52Bhc7niv7vRhYmdsCa/7ad61e92248f55f5602e45f548948410/Business_Plans_and_Fundraising.png"
                 },
                 {
-                  title: "Fundraising Advisory – Venture Capital and Private Equity",
-                  desc: "Providing company profiling, deal valuation, negotiation support, and investment memorandum preparation to help businesses raise growth capital from venture capital, private equity, and high-net-worth individuals.",
+                  title: "Filing Deadline Tracking",
+                  desc: "Upcoming filing dates are tracked and shared so returns and compliance items are prepared before the due date.",
                   bg: "white",
                   titleClass: "text-p",
                   textClass: "text-black",
                   icon: "https://images.ctfassets.net/787ztwmlvqd6/6GNhiP0vHQqyWwm2nxhdIh/3b419e4e3e40bbfbf16b50c6b5c7e524/Direct___Indirect_Tax__M_A_Advisory.jpg"
                 },
                 {
-                  title: "Debt Financing & Restructuring Solutions",
-                  desc: "Advising on debt raising, designing debt and security structures, and offering restructuring solutions to reduce burdens and enhance profitability.",
+                  title: "Ongoing Compliance Follow-up",
+                  desc: "We keep the accounting and filing routine in place and flag items that still need your team's input.",
                   bg: "bg-p",
                   titleClass: "text-white",
                   textClass: "text-white",

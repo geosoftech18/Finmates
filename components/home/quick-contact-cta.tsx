@@ -20,12 +20,12 @@ const initialState: FormState = {
 
 export default function QuickContactCTA() {
   const services = [
-    "CFO Services",
-    "F&A Outsourcing",
-    "Direct Tax and Regulatory Services",
-    "Pitch Deck and Fundraising",
-    "SME IPO Readiness Support",
-    "Annual Report Preparation",
+    "CFO Advisory",
+    "Global Outsourcing",
+    "Tax & Regulatory",
+    "Accounting & Compliance",
+    "IPO Readiness",
+    "Transaction Advisory",
   ]
 
   const [formData, setFormData] = useState<FormState>(initialState)

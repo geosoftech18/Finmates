@@ -34,7 +34,7 @@ export default function Footer() {
                   className="text-sm md:text-base text-gray-200 hover:text-white transition-colors"
                   href="https://www.finmates.in/services/cfo-services"
                 >
-                  CFO Services
+                  CFO Advisory
                 </a>
               </li>
               <li>
@@ -42,12 +42,12 @@ export default function Footer() {
                   className="text-sm md:text-base text-gray-200 hover:text-white transition-colors"
                   href="https://www.finmates.in/services/direct-tax"
                 >
-                  Direct tax and regulatory service
+                  Tax & Regulatory
                 </a>
               </li>
               <li>
                 <a className="text-sm md:text-base text-gray-200 hover:text-white transition-colors" href="https://www.finmates.in/services/F&A-outsourcing">
-                  F&amp;A Outsourcing
+                  Global Outsourcing
                 </a>
               </li>
             </ul>
@@ -57,12 +57,17 @@ export default function Footer() {
               
                 <li>
                   <a className="text-sm md:text-base text-gray-200 hover:text-white transition-colors" href="https://www.finmates.in/services/M&A-Advisory">
-                    Corporate Fundraising and M&A Advisory
+                    Accounting & Compliance
                   </a>
                 </li>
                 <li>
                   <a className="text-sm md:text-base text-gray-200 hover:text-white transition-colors" href="https://www.finmates.in/services/SME-IPO">
-                    SME IPO readness support
+                    IPO Readiness
+                  </a>
+                </li>
+                <li>
+                  <a className="text-sm md:text-base text-gray-200 hover:text-white transition-colors" href="https://www.finmates.in/services/annual-report-preparation">
+                    Transaction Advisory
                   </a>
                 </li>
             </ul>

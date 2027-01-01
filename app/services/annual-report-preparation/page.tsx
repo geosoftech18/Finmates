@@ -13,37 +13,37 @@ import { pageCanonical } from "@/lib/seo"
 import { buildFaqPageJsonLd, buildServiceJsonLd } from "@/lib/seo-schemas"
 
 export const metadata: Metadata = {
-  title: "Annual Report Preparation & Financial Reporting Services | FinMates",
+  title: "Transaction Advisory & Financial Reporting Services | FinMates",
   description:
-    "Annual report preparation and financial reporting services for listed and growing companies. Ensure SEBI compliance and investor-ready presentations. Explore services and schedule a discussion.",
+    "Transaction advisory for growing companies. Prepare financial models, assess funding options and support due diligence for acquisitions.",
   ...pageCanonical("/services/annual-report-preparation"),
 }
 
 const faqs = [
     {
-      question: "What is included in an annual report for listed companies?",
+      question: "What does Transaction Advisory include?",
       answer:
-        "An annual report for listed companies includes corporate profile, MD's message, strategic overview, industry review, audited financials, governance reports, AGM notices, disclosures in SEBI format, and ESG/CSR sections with investor-ready visual layouts.",
+        "We prepare financial models, assess funding options and support due diligence for acquisitions.",
     },
     {
-      question: "How long does it take to prepare an annual report?",
+      question: "Can you build a financial model for a transaction?",
       answer:
-        "The timeline varies based on company size and complexity, typically ranging from 4-8 weeks. We work closely with your team to ensure timely delivery while maintaining the highest standards of accuracy and compliance.",
+        "Yes. We prepare models that show the numbers behind a funding or acquisition decision.",
     },
     {
-      question: "Do you ensure compliance with SEBI regulations?",
+      question: "How do you assess funding options?",
       answer:
-        "Absolutely. Our team stays updated with the latest SEBI regulations and ensures all disclosures, formats, and requirements are met. We ensure your annual report is fully compliant with current regulatory standards.",
+        "We review the available funding routes against the company's cash needs, ownership impact and repayment capacity.",
     },
     {
-      question: "Can you customize the visual design of the annual report?",
+      question: "What due diligence support do you provide?",
       answer:
-        "Yes, we create investor-ready visual layouts that are both compliant and visually appealing. Our designs balance professional presentation with regulatory requirements, ensuring your annual report stands out while meeting all standards.",
+        "We review financial records, highlight issues and organise the information needed for an acquisition review.",
     },
     {
-      question: "What is the difference between annual report and financial statements?",
+      question: "How long does a transaction review take?",
       answer:
-        "Financial statements are the core accounting documents (balance sheet, P&L, cash flow), while the annual report is a comprehensive document that includes financial statements along with management commentary, corporate governance, strategy, and other disclosures required for listed companies.",
+        "The timeline depends on the quality of records and the scope of the deal. We agree the review plan with your team before work starts.",
     },
   ]
 
@@ -53,11 +53,11 @@ export default function Page() {
       <JsonLd
         data={[
           buildServiceJsonLd({
-            name: "Annual Report Preparation",
+            name: "Transaction Advisory",
             description:
-              "Annual report preparation and financial reporting services for listed and growing companies.",
+              "Transaction advisory covering financial models, funding options and acquisition due diligence.",
             path: "/services/annual-report-preparation",
-            serviceType: "Annual Report Preparation",
+            serviceType: "Transaction Advisory",
           }),
           buildFaqPageJsonLd(faqs),
         ]}
@@ -83,18 +83,17 @@ export default function Page() {
               items={[
                 { label: "Home", href: "/" },
                 { label: "Services", href: "/services" },
-                { label: "Annual Report Preparation" },
+                { label: "Transaction Advisory" },
               ]}
             />
             <h1 className="w-full text-center xl:text-6xl font-bold text-white md:text-start text-4xl lg:text-6xl">
-            Annual Report Preparation for Listed and Growth-Stage Companies
+            Transaction Advisory for Growing Businesses
             </h1>
             <h2 className="w-full text-center text-xl font-bold text-white md:text-start md:text-2xl lg:text-4xl">
-            Turn compliance reporting into investor-ready communication
+            Prepare models, assess funding, and support acquisition diligence
             </h2>
             <p className="text-center text-lg text-white md:text-start md:text-xl">
-              We help you deliver annual reports that are accurate, compliant, and professionally presented so
-              regulators, investors, and stakeholders can trust your story and numbers.
+              Prepare financial models, assess funding options and support due diligence for acquisitions.
             </p>
             <div className="flex justify-center md:items-center md:justify-start">
               <button className="rounded-md bg-[#008bd0] px-8 py-4 font-bold text-white">Lets Connect</button>
@@ -108,11 +107,11 @@ export default function Page() {
           <div className="flex w-full flex-col lg:flex-row lg:justify-between">
             <div className="w-full flex-col items-center justify-center">
               <h3 className="mb-5 text-center text-lg text-p-3 md:ml-5 lg:text-start">
-                Result-Based Annual Reporting Framework
+                Result-Based Transaction Advisory Framework
               </h3>
               <h2 className="md:text-center text-2xl sm:text-3xl md:text-4xl lg:text-4xl font-bold text-p-3  lg:ml-4 lg:text-start ">
                 <div>
-                  <span className="text-p-3">From Reporting Complexity to Investor-Ready Delivery in 30-60 Days</span>
+                  <span className="text-p-3">From Early Review to Decision-Ready Numbers in 30-60 Days</span>
                 </div>
               </h2>
             </div>
@@ -122,36 +121,36 @@ export default function Page() {
             {[
               {
                 h1: "Who is this for?",
-                h2: "Listed and preparing-to-list companies",
-                h3: "Finance and compliance teams that need professionally structured, regulator-aligned annual reporting.",
+                h2: "Businesses preparing a funding or acquisition decision",
+                h3: "Founders and finance teams that need models, funding options and diligence support before a deal.",
               },
               {
                 h1: "What we do",
-                h2: "End-to-end annual report execution",
-                h3: "Corporate narrative, audited financial integration, governance content, disclosures, and layout management.",
+                h2: "Models, funding review and diligence support",
+                h3: "Prepare financial models, assess funding options and support due diligence for acquisitions.",
               },
               {
                 h1: "Results you get",
-                h2: "Accuracy, compliance, and presentation quality",
-                h3: "Cleaner stakeholder communication, reduced formatting/compliance errors, and stronger investor confidence.",
+                h2: "Clearer numbers before a decision",
+                h3: "A working model, a comparison of funding options and a list of diligence findings.",
               },
               {
                 h1: "Timeline",
-                h2: "30-60 day structured delivery plan",
-                h3: "We execute annual reporting in phases from content collection to final sign-off with milestone visibility.",
+                h2: "30-60 day review cycle",
+                h3: "We collect the records, build the model and complete the diligence review against an agreed plan.",
               },
               {
-                h1: "Compliance depth",
-                h2: "SEBI and governance alignment",
-                h3: "Ensure disclosures, AGM content, governance sections, and statutory formatting meet current expectations.",
+                h1: "Funding review",
+                h2: "Options compared against the business",
+                h3: "Funding routes are assessed for cash need, ownership impact and repayment capacity.",
               },
               {
-                h1: "Investor-ready communication",
-                h2: "Design with strategic clarity",
-                h3: "Professional visual layout and messaging that makes key financial and strategic insights easier to consume.",
+                h1: "Acquisition diligence",
+                h2: "Records reviewed before a deal",
+                h3: "Financial records are checked so issues are visible before an acquisition moves forward.",
               },
             ].map((c, i) => (
-              <div key={i} className="card-hover flex w-full flex-col items-center justify-center md:w-96">
+              <div key={i} className="card-hover flex w-full flex-col items-center justify-center md:w-90">
                 <div className="flex min-h-[250px] w-full flex-col items-start justify-start gap-5 rounded-md border border-solid border-gray-300 p-5 md:mx-5">
                   <h2 className="text-center text-lg font-bold text-p-3 md:text-start">{c.h1}</h2>
                   <h3 className="text-center text-base text-p-3 md:text-start">{c.h2}</h3>
@@ -173,40 +172,40 @@ export default function Page() {
             <WorkingProcessCarousel
               items={[
                 {
-                  title: "Initial Consultation & Requirements Gathering",
-                  desc: "We begin with a comprehensive consultation to understand your company's specific needs, regulatory requirements, and communication objectives. This ensures we capture all necessary information for your annual report.",
+                  title: "Scope and Records Review",
+                  desc: "We confirm the transaction goal and collect the financial records needed for the model and diligence review.",
                   bg: "white",
                   titleClass: "text-p",
                   textClass: "text-black",
                   icon: "https://images.ctfassets.net/787ztwmlvqd6/2JNDfxLvjEDv8PdeGHWpHp/495c9a64bcd0eb83d12adc8d01d4758f/On-site_Integration.png",
                 },
                 {
-                  title: "Content Development & Financial Data Compilation",
-                  desc: "Our team works closely with your finance and management teams to compile audited financials, develop corporate narratives, and create strategic content that accurately represents your company's performance and vision.",
+                  title: "Financial Model Preparation",
+                  desc: "We prepare a financial model that shows the numbers behind the funding or acquisition decision.",
                   bg: "bg-p",
                   titleClass: "text-white",
                   textClass: "text-white",
                   icon: "https://images.ctfassets.net/787ztwmlvqd6/76kHa28Zay2puSVnE9SjDa/e01a2a4096e1ec7f9d2a9dc053511fa8/Virtual_Collaboration_Excellence.png",
                 },
                 {
-                  title: "Design & Visual Layout Development",
-                  desc: "We create investor-ready visual layouts that balance professional design with regulatory compliance. Our designs ensure readability, visual appeal, and adherence to SEBI formatting requirements.",
+                  title: "Funding Option Assessment",
+                  desc: "Available funding options are compared against cash needs, ownership impact and repayment capacity.",
                   bg: "white",
                   titleClass: "text-p",
                   textClass: "text-black",
                   icon: "https://images.ctfassets.net/787ztwmlvqd6/12ekMe75CifjdTIIVxMLgb/75544497a0891d6566a4c171a5ac320b/Strategic_Planning_Session.png",
                 },
                 {
-                  title: "Compliance Review & SEBI Format Verification",
-                  desc: "Our compliance experts thoroughly review all sections to ensure adherence to SEBI regulations, verify disclosure formats, and confirm that all required sections are complete and properly formatted.",
+                  title: "Acquisition Due Diligence Support",
+                  desc: "We review the financial records, highlight issues and organise the information needed for the acquisition review.",
                   bg: "bg-p",
                   titleClass: "text-white",
                   textClass: "text-white",
                   icon: "https://images.ctfassets.net/787ztwmlvqd6/2KdsqtDnmh34VBLqtov3Q3/3e6a56641b43efac5434b55b0e38b5f0/Implementation_of_Financial_Strategies.png",
                 },
                 {
-                  title: "Final Review, Approval & Delivery",
-                  desc: "We conduct a final comprehensive review with your team, incorporate feedback, and ensure all approvals are obtained before delivering the completed annual report ready for printing and distribution to stakeholders.",
+                  title: "Findings Review and Handover",
+                  desc: "We walk through the model, funding comparison and diligence findings with your team before the decision.",
                   bg: "white",
                   titleClass: "text-p",
                   textClass: "text-black",
@@ -255,7 +254,7 @@ export default function Page() {
 
               {/* Main Heading */}
               <h2 className="text-2xl sm:text-3xl md:text-3xl lg:text-4xl font-bold leading-tight" style={{ color: "#002244" }}>
-              Have Questions? Explore our FAQs or Reach Out to Our Annual Report Experts.
+              Have Questions? Explore our FAQs or Reach Out to Our Transaction Advisory Experts.
               </h2>
 
               {/* FAQ Accordion List */}

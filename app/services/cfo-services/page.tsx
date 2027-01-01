@@ -13,7 +13,7 @@ import { pageCanonical } from "@/lib/seo"
 import { buildFaqPageJsonLd, buildServiceJsonLd } from "@/lib/seo-schemas"
 
 export const metadata: Metadata = {
-  title: "CFO Services & Virtual CFO for SMEs in India | FinMates",
+  title: "CFO Advisory & Virtual CFO for SMEs in India | FinMates",
   description:
     "CFO services and virtual CFO support for SMEs in India. Improve financial planning, budgeting, cash flow and reporting with experts. Contact us to strengthen your finance function.",
   ...pageCanonical("/services/cfo-services"),
@@ -53,7 +53,7 @@ export default function Page() {
       <JsonLd
         data={[
           buildServiceJsonLd({
-            name: "CFO Services & Virtual CFO",
+            name: "CFO Advisory & Virtual CFO",
             description:
               "CFO services and virtual CFO support for SMEs in India. Improve financial planning, budgeting, cash flow and reporting with experts.",
             path: "/services/cfo-services",
@@ -83,11 +83,11 @@ export default function Page() {
               items={[
                 { label: "Home", href: "/" },
                 { label: "Services", href: "/services" },
-                { label: "CFO Services" },
+                { label: "CFO Advisory" },
               ]}
             />
             <h1 className="w-full text-center xl:text-5xl font-bold text-white md:text-start text-3xl lg:text-5xl">
-            Virtual CFO Services for Growing Businesses
+            CFO Advisory for Growing Businesses
             </h1>
             <h2 className="w-full text-center text-xl font-bold text-white md:text-start md:text-2xl lg:text-3xl">
             Build finance clarity, control cash, and scale with confidence
@@ -152,7 +152,7 @@ export default function Page() {
                 h3: "Build robust internal controls, reporting discipline, and compliance readiness as your business grows in complexity.",
               },
             ].map((c, i) => (
-              <div key={i} className="card-hover flex w-full flex-col items-center justify-center md:w-96">
+              <div key={i} className="card-hover flex w-full flex-col items-center justify-center md:w-80">
                 <div className="flex min-h-[250px] w-full flex-col items-start justify-start gap-5 rounded-md border border-solid border-gray-300 p-5 md:mx-5">
                   <h2 className="text-center text-lg font-bold text-p-3 md:text-start">{c.h1}</h2>
                   <h3 className="text-center text-base text-p-3 md:text-start">{c.h2}</h3>
