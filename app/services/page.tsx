@@ -44,7 +44,7 @@ export default function ServicesPage() {
       subtitle: "Review cash flow and budgets with a Virtual CFO.",
       description:
         "Unlock the expertise of seasoned CFOs to drive strategic decision-making and financial leadership. Whether on-site or virtual, our CFO services optimize cash flow, enhance profitability, and guide your business towards sustainable growth.",
-      image: "/services/CFO_Services.jpg",
+      image: "/services/1.png",
       link:"/services/cfo-services"
     },
     {
@@ -52,7 +52,7 @@ export default function ServicesPage() {
       subtitle: "Efficient Finance and Accounting Solutions",
       description:
         "Efficient Finance and Accounting Solutions Transform your finance and accounting functions with FinMates' F&A outsourcing solutions. From meticulous management of Accounts Payable and Collections to seamless Period Closing and strategic Automation, our experts deliver cost-effective solutions, freeing up your internal team for strategic analysis and decision support.",
-      image: "/services/F&A.png",
+      image: "/services/2.png",
       link:"/services/F&A-outsourcing"
     },
     {
@@ -60,7 +60,7 @@ export default function ServicesPage() {
       subtitle: "Manage direct tax, GST and corporate compliance.",
       description:
         "Expert Guidance for Complex Financial Transactions Trust FinMates for expert advisory services that navigate the intricacies of direct and indirect taxes, as well as mergers and acquisitions. Our team provides strategic advice to ensure compliance and success in a dynamic financial landscape.",
-      image: "/services/tax.png",
+      image: "/services/tax%26regulatory.png",
       link:"/services/direct-tax"
     },
     {
@@ -68,7 +68,7 @@ export default function ServicesPage() {
       subtitle: "Strategic Financial Services",
       description:
         "Keep accounts up to date, reconcile balances, process payroll and track filing deadlines.",
-      image: "/services/Office_of_CFO.jpg",
+      image: "/services/4.png",
       link:"/services/M&A-Advisory"
     },
     {
@@ -76,7 +76,7 @@ export default function ServicesPage() {
       subtitle: "Guidance for Going Public",
       description:
         "Review financial records, reporting processes, governance and internal controls before listing.",
-      image: "/services/SME_IPO_Listing.jpg",
+      image: "/services/3.png",
       link:"/services/SME-IPO"
     },
     {
@@ -84,7 +84,7 @@ export default function ServicesPage() {
       subtitle: "Comprehensive Financial Reporting",
       description:
         "Prepare financial models, assess funding options and support due diligence for acquisitions.",
-        image: "/services/F&A.png",
+        image: "/services/5.png",
       link:"/services/annual-report-preparation"
     },
   ]
@@ -291,16 +291,14 @@ export default function ServicesPage() {
                           {/* Left border (grows from bottom -> top) */}
                           <div className="absolute bottom-0 left-0 w-[1px] h-0 bg-gradient-to-t from-[#003b8d] to-[#008bd0] transition-all duration-500 ease-linear group-hover:h-full" />
                         </div>
-                        <div className="h-full w-full overflow-hidden rounded-t-xl items-center">
+                        <div className="relative aspect-[3/2] w-full overflow-hidden rounded-t-xl bg-slate-50">
                           <img
-                            className="xl:ml-18 ml-10  object-cover object-center items-center transition-transform duration-300 group-hover:scale-105"
+                            className="h-full w-full object-contain object-center"
                             alt={service.title}
                             src={service.image || "/placeholder.svg"}
-                            height={200}
-                            width={200}
                           />
                         </div>
-                        <CardContent className="flex h-full w-full flex-col items-center justify-center gap-5 rounded-b-xl bg-white px-5 py-8 text-center flex-grow">
+                        <CardContent className="flex h-full w-full flex-col items-center justify-center gap-5 rounded-b-xl bg-white px-5 py-4 text-center flex-grow">
                           <div className="flex flex-col items-center gap-3 flex-grow">
                             <p className="font-bold text-blue-900 md:text-lg">{service.title}</p>
                             <p className="text-xs font-bold text-blue-900 md:text-sm">{service.subtitle}</p>

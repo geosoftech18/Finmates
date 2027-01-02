@@ -201,7 +201,7 @@ export default function Home() {
       subtitle: "Review cash flow and budgets with a Virtual CFO.",
       description:
         "Tap into seasoned CFO wisdom. Steer your ship with confidence. On-site or virtual, we'll sharpen your cash management, boost profits, and chart a course for lasting expansion.",
-      illustration: "/services/CFO_Services.jpg?height=200&width=200",
+      illustration: "/services/1.png",
       link:"services/cfo-services"
     },
     {
@@ -210,7 +210,7 @@ export default function Home() {
       subtitle: "Efficient Finance and Accounting Solutions",
       description:
         "Revamp your financial machinery. Accounts Payable? Collections? Month-end closes? We handle it all.",
-      illustration: "/services/F&A.png?height=200&width=200",
+      illustration: "/services/2.png",
       link:"services/F&A-outsourcing"
     },
     {
@@ -219,7 +219,7 @@ export default function Home() {
       subtitle: "Manage direct tax, GST and corporate compliance.",
       description:
         "Confused by taxes or mergers? Let FinMates be your guide. Navigate the maze of direct and indirect taxes. Secure triumphs in a fluid financial arena.",
-      illustration: "/services/tax.png?height=200&width=200",
+      illustration: "/services/tax&regulatory.png",
       link:"services/direct-tax"
     },
     {
@@ -228,7 +228,7 @@ export default function Home() {
       subtitle: "Strategic Financial Services",
       description:
         "Keep accounts up to date, reconcile balances, process payroll and track filing deadlines.",
-      illustration: "/services/Office_of_CFO.jpg?height=200&width=200",
+      illustration: "/services/4.png",
       link:"services/M&A-Advisory"
     },
     {
@@ -237,7 +237,7 @@ export default function Home() {
       subtitle: "Guidance for Going Public",
       description:
         "Review financial records, reporting processes, governance and internal controls before listing.",
-      illustration: "/services/SME_IPO_Listing.jpg?height=200&width=200",
+      illustration: "/services/3.png",
       link:"services/SME-IPO"
     },
     {
@@ -246,7 +246,7 @@ export default function Home() {
       subtitle: "Comprehensive Financial Reporting",
       description:
         "Prepare financial models, assess funding options and support due diligence for acquisitions.",
-        illustration: "/services/F&A.png?height=200&width=200",
+        illustration: "/services/5.png",
       link:"services/annual-report-preparation"
     },
   
@@ -1026,20 +1026,20 @@ export default function Home() {
                   >
                     <div
                       className={`
-                        group bg-white rounded-2xl shadow-lg cursor-pointer transition-all duration-300 h-[560px] flex flex-col
+                        group bg-white rounded-2xl shadow-lg  cursor-pointer transition-all duration-300 h-[560px] flex flex-col
                         ${selectedCard === serviceItem.id ? " border-2" : "border-0"}
-                        hover:shadow-xl hover:scale-105
+                        hover:shadow-xl 
                       `}
                       style={{
                         borderColor: selectedCard === serviceItem.id ? "#007BFF" : "transparent",
                         animationDuration: selectedCard === serviceItem.id ? "0.6s" : "0s",
                       }}
                     >
-                      <div className="relative overflow-hidden h-64 flex items-center justify-center bg-gray-50">
+                      <div className="relative overflow-hidden h-64 rounded-t-2xl flex items-center justify-center ">
                         <img
                           src={serviceItem.illustration || "/placeholder.svg"}
                           alt={serviceItem.title}
-                          className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
+                          className="w-full h-full object-contain rounded-t-2xl transition-transform duration-300 "
                         />
                         <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-300"></div>
                       </div>
